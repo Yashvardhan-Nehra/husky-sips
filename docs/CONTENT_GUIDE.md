@@ -2,7 +2,7 @@
 
 ## Voice
 Warm, plain, specific. Short sentences. Say what is true today; say "to be confirmed" when it is not.
-Never imply nationwide delivery, vending, unlimited customization, or on-site preparation.
+Never imply nationwide delivery, vending or on-site preparation.
 An enquiry is a request, never a booking. A click is never a sale.
 
 ## Claims
@@ -63,9 +63,9 @@ Full-width coloured sections with bubbly edges. Text colours are fixed per band 
 | Drop the fruit in, builder | `--kiwi-tint` #DFE7D0 | forest |
 
 ## Mascot
-- The supplied puppy only, never redrawn. Used in loading, empty and confirmation states, on the can label, and once per home page, peeking over a section edge.
+- The supplied puppy only, never redrawn. Used in loading, empty and confirmation states, on the can, and once per home page, peeking over a section edge.
 - Never handling food or in the preparation area.
 
 ## Images
-- Every supplied render is `illustrative: true` and badged "Illustrative"; real photographs are `illustrative: false`.
+- Every supplied render is `illustrative: true`; real photographs are `illustrative: false`. The Terms page tells visitors that some product images are design references.
 - Always give `width`/`height`/`aspect` so space is reserved (CLS).

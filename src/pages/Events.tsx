@@ -6,21 +6,28 @@ import { Section } from '@/components/ui/Section';
 import { Icon } from '@/components/ui/Icon';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
-import { LabelPreview } from '@/components/label/LabelPreview';
+import { cutOutLogo } from '@/lib/photo';
 import { EventEnquiryForm, type ServiceFormat } from '@/components/forms/EventEnquiryForm';
 import { NameCan } from '@/components/play/Can';
+import { Cutout, type CutoutId } from '@/components/play/Cutout';
+import { Scribble } from '@/components/play/Doodles';
 
 const OCCASIONS = [
-  { title: 'Corporate gatherings', body: 'Offsites, launches and Friday wind-downs. Cans with your team’s name or event, kept chilled for the moment.', icon: 'spark' as const },
+  { title: 'Corporate gatherings', body: 'Offsites, team days and Friday wind-downs. Cans with your team’s name or event, kept chilled for the moment.', icon: 'spark' as const },
   { title: 'Weddings and celebrations', body: 'A refreshing welcome drink with the couple’s names, or a thank-you can for guests to take home.', icon: 'leaf' as const },
-  { title: 'Run clubs and community events', body: 'Real fruit at the finish line. Labels for your club, your route, or your Sunday.', icon: 'pin' as const },
+  { title: 'Run clubs and community events', body: 'Real fruit at the finish line. Cans for your club, your route, or your Sunday.', icon: 'pin' as const },
 ];
+
+const NAME_MAX = 60; // same limit as the enquiry form
+const HERO_FRUIT: CutoutId[] = ['strawberry', 'green-grapes', 'orange', 'kiwi'];
 
 export default function Events() {
   usePageMeta('Events & Bulk', 'Personalised HuskySips cans for corporate gatherings, weddings, run clubs and community events.');
   const { eventOrders } = siteConfig;
   const recipes = getVisibleRecipes();
-  const [personalization, setPersonalization] = useState('');
+  const [name, setName] = useState('');
+  const [logo, setLogo] = useState<string | null>(null);
+  const [logoError, setLogoError] = useState(false);
   const [format, setFormat] = useState<ServiceFormat>('pre-packed');
 
   function jumpToEnquiry(f: ServiceFormat) {
@@ -29,25 +36,59 @@ export default function Events() {
     (document.getElementById('enquiry') as HTMLElement | null)?.focus({ preventScroll: true });
   }
 
+  async function pickLogo(input: HTMLInputElement) {
+    const file = input.files?.[0];
+    input.value = ''; // so the same file can be picked again
+    if (!file) return;
+    try {
+      setLogo(await cutOutLogo(file));
+      setLogoError(false);
+    } catch {
+      setLogoError(true);
+    }
+  }
+
   return (
     <>
       <section className="events-hero">
         <div className="container events-hero__grid">
-          <div>
+          <div className="events-hero__title">
             <h1>Your occasion. Your name. Your HuskySips.</h1>
-            <p className="lead">Personalised labels on our validated signature drinks. We start with what we know we can make well, and tell you exactly what we can do for your date.</p>
-            <div className="cluster">
-              <a className="btn btn--primary btn--lg" href="#enquiry">
-                Start an enquiry <Icon name="arrow" className="btn__icon" />
-              </a>
-              <a className="btn btn--secondary btn--lg" href="#label">
-                Preview a label
-              </a>
-            </div>
+            <p className="lead">Type a name and see it on the can. Then tell us about your event.</p>
           </div>
           <div className="events-hero__can">
-            <NameCan name="" eager />
-            <span className="art-note">Illustrative render</span>
+            <Scribble color="#fbe3a4" className="events-hero__scribble" />
+            <NameCan name={name} logo={logo} eager>
+              {HERO_FRUIT.map((id, i) => (
+                <span key={id} aria-hidden="true" className={`events-hero__fruit events-hero__fruit--${i}`}>
+                  <Cutout id={id} eager className="float" />
+                </span>
+              ))}
+            </NameCan>
+          </div>
+          <div className="events-hero__form">
+            <label className="big-field">
+              Name or message on the can
+              <input type="text" value={name} maxLength={NAME_MAX} placeholder="Priya & Arjun" autoComplete="off" enterKeyHint="done" onChange={(e) => setName(e.target.value)} />
+            </label>
+            <div className="events-hero__logo">
+              {logo ? (
+                <button type="button" className="btn btn--dashed" onClick={() => setLogo(null)}>
+                  Remove my logo
+                </button>
+              ) : (
+                <label className="btn btn--dashed">
+                  Add my logo too
+                  <input type="file" className="visually-hidden" accept="image/png,image/jpeg,image/webp,image/svg+xml" onChange={(e) => void pickLogo(e.target)} />
+                </label>
+              )}
+              <p className="fine" role={logoError ? 'alert' : undefined}>
+                {logoError ? 'That file could not be opened. Try a PNG or JPG.' : logo ? 'This is a preview. Attach the file to your enquiry below.' : 'It stays on your device.'}
+              </p>
+            </div>
+            <Button size="lg" icon="arrow" onClick={() => jumpToEnquiry(format)}>
+              Start an enquiry
+            </Button>
           </div>
         </div>
       </section>
@@ -68,14 +109,14 @@ export default function Events() {
         </div>
       </Section>
 
-      <Section tone="leaf" eyebrow="How we can serve you" title="Three ways to enquire." intro="Pick the one that fits. We confirm capacity, timing and pricing for every request individually — there is no fixed minimum order or deposit published yet.">
+      <Section tone="leaf" eyebrow="How we can serve you" title="Three ways to enquire." intro="Pick the one that fits. We confirm capacity, timing and pricing for every request individually.">
         <div className="grid grid--3">
           <div className="option-card">
             <Badge variant="success" dot>
               Available to enquire
             </Badge>
             <h3>Personalised pre-packed drinks</h3>
-            <p className="muted">Signature recipes with your custom event label, chilled and ready for collection or hand-over.</p>
+            <p className="muted">Signature recipes with your name on the can, chilled and ready for collection or hand-over.</p>
             <Button variant="primary" icon="arrow" onClick={() => jumpToEnquiry('pre-packed')}>
               Enquire
             </Button>
@@ -108,22 +149,13 @@ export default function Events() {
         {eventOrders.capacityNote && <p className="fine" style={{ marginTop: 16 }}>{eventOrders.capacityNote}</p>}
         {recipes.length > 0 && (
           <p className="fine" style={{ marginTop: 16 }}>
-            Menu for events: {recipes.map((r) => r.name).join(', ')}. Custom recipe changes are not offered at this stage.
+            Menu for events: {recipes.map((r) => r.name).join(', ')}.
           </p>
         )}
       </Section>
 
-      <Section id="label" eyebrow="Label preview" title="See your name on the can." intro="Type your event text and drop in a logo. The HuskySips mark and the product information stay in place." tabIndex={-1}>
-        <LabelPreview
-          onUseInEnquiry={(t) => {
-            setPersonalization(t);
-            jumpToEnquiry(format);
-          }}
-        />
-      </Section>
-
       <Section tight>
-        <EventEnquiryForm initialPersonalization={personalization} initialFormat={format} />
+        <EventEnquiryForm initialPersonalization={name} initialFormat={format} />
       </Section>
     </>
   );

@@ -48,7 +48,7 @@ export function EventEnquiryForm({ initialPersonalization = '', initialFormat = 
   const set = (k: Field) => (v: string) => setValues((s) => ({ ...s, [k]: v }));
 
   useEffect(() => {
-    if (initialPersonalization) setValues((s) => ({ ...s, personalization: initialPersonalization }));
+    setValues((s) => ({ ...s, personalization: initialPersonalization }));
   }, [initialPersonalization]);
   useEffect(() => {
     setValues((s) => ({ ...s, format: initialFormat }));
@@ -170,7 +170,7 @@ export function EventEnquiryForm({ initialPersonalization = '', initialFormat = 
               <label className="radio-card">
                 <input type="radio" name="format" value="pre-packed" checked={values.format === 'pre-packed'} onChange={() => set('format')('pre-packed')} />
                 <span className="radio-card__title">Personalised pre-packed drinks</span>
-                <span className="radio-card__desc">Cans with your event label, collected or handed over chilled.</span>
+                <span className="radio-card__desc">Cans with your name on them, collected or handed over chilled.</span>
               </label>
               <label className="radio-card">
                 <input type="radio" name="format" value="chilled-delivery" checked={values.format === 'chilled-delivery'} onChange={() => set('format')('chilled-delivery')} disabled={!eventOrders.chilledDeliveryEnabled} />
@@ -190,14 +190,14 @@ export function EventEnquiryForm({ initialPersonalization = '', initialFormat = 
             )}
           </fieldset>
 
-          <TextField label="Personalisation text" optional hint="Up to 60 characters, printed on the label, e.g. “Priya & Arjun · 14 Feb”." maxLength={60} value={values.personalization} onChange={(e) => set('personalization')(e.target.value)} error={errors.personalization} />
+          <TextField label="Personalisation text" optional hint="Up to 60 characters, printed on the can under the logo, e.g. “Priya & Arjun · 14 Feb”." maxLength={60} value={values.personalization} onChange={(e) => set('personalization')(e.target.value)} error={errors.personalization} />
 
           <div className="field file-input">
             <label className="field__label" htmlFor="logo">
               Logo or artwork<span className="field__optional">(optional)</span>
             </label>
             <span className="field__hint" id="logo-hint">
-              PNG, JPG, SVG or PDF up to 5 MB. Only used for your labels.
+              PNG, JPG, SVG or PDF up to 5 MB. Only used for your cans.
             </span>
             <input id="logo" type="file" accept={LOGO_TYPES.join(',')} aria-describedby="logo-hint" onChange={(e) => onLogo(e.target.files?.[0] ?? null)} />
             {logoError && (

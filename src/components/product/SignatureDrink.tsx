@@ -1,12 +1,13 @@
 import { siteConfig } from '@/config/site.config';
 import type { Availability, Recipe } from '@/config/types';
-import { canPreorder, draftsVisible, getBase, getEnabledClaims, getExtra, getRecipeFruits, getUpcomingPopUps } from '@/config/selectors';
+import { canPreorder, CONTACT_CTA, draftsVisible, getShownBase, getAvailabilityStatement, getEnabledClaims, getExtra, getRecipeFruits, getUpcomingPopUps } from '@/config/selectors';
 import { formatDate, formatInr, formatWindow } from '@/lib/format';
+import { PhotoCard } from '@/components/ui/PhotoCard';
 import { Picture } from '@/components/ui/Picture';
 import { Badge, DraftBadge } from '@/components/ui/Badge';
 import { ButtonLink } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
-import { Cutout, hasCutout } from '@/components/play/Cutout';
+import { FruitArt } from '@/components/play/Cutout';
 import { PendingCan } from '@/components/play/Can';
 import { PourCan } from '@/components/play/PourCan';
 import { Scribble } from '@/components/play/Doodles';
@@ -17,11 +18,11 @@ const AVAILABILITY: Record<Availability, string> = {
   preorder: 'Preorder for pickup',
   'sold-out': 'Sold out for now',
   unavailable: 'Not currently available',
-  'coming-soon': 'Coming soon to local pop-ups',
+  'coming-soon': 'Coming soon',
 };
 
 function DrinkArt({ recipe }: { recipe: Recipe }) {
-  if (recipe.photo) return <Picture image={recipe.photo} sizes="(max-width: 899px) 80vw, 420px" />;
+  if (recipe.photo) return <PhotoCard photo={recipe.photo} className="drink__photo" />;
   if (recipe.cutout) return <PourCan art={recipe.cutout} />;
   if (recipe.illustration) return <Picture image={recipe.illustration} sizes="(max-width: 899px) 80vw, 420px" />;
   return <PendingCan>Photo coming</PendingCan>;
@@ -29,7 +30,7 @@ function DrinkArt({ recipe }: { recipe: Recipe }) {
 
 /** Full-width band for one drink, coloured from its own fruit. `summary` is the short home-page version. */
 export function SignatureDrink({ recipe, heading, summary = false }: { recipe: Recipe; heading?: string; summary?: boolean }) {
-  const base = getBase(recipe.baseId) ?? null;
+  const base = getShownBase(recipe.baseId);
   const fruits = getRecipeFruits(recipe);
   const extra = getExtra(recipe.extraId) ?? null;
   const upcoming = getUpcomingPopUps();
@@ -49,14 +50,14 @@ export function SignatureDrink({ recipe, heading, summary = false }: { recipe: R
           <p className="drink__taste">{recipe.taste}</p>
 
           {summary ? (
-            <p className="drink__price">{price ?? 'Price confirmed at launch'}</p>
+            price && <p className="drink__price">{price}</p>
           ) : (
             <>
               <ul className="drink__chips" aria-label="What’s in it">
-                <li>{base ? base.name : 'Base to be confirmed'}</li>
+                {base && <li>{base.name}</li>}
                 {fruits.map((f) => (
                   <li key={f.id}>
-                    {hasCutout(f.id) && <Cutout id={f.id} />}
+                    <FruitArt fruit={f} />
                     {f.portionLabel}
                   </li>
                 ))}
@@ -72,15 +73,15 @@ export function SignatureDrink({ recipe, heading, summary = false }: { recipe: R
               <dl className="drink__facts">
                 <div>
                   <dt>Price</dt>
-                  <dd>{price ?? 'Confirmed at launch'}</dd>
+                  <dd>{price ?? CONTACT_CTA.label}</dd>
                 </div>
                 <div>
                   <dt>Pack size</dt>
-                  <dd>{pack.sizeLabel ?? 'To be confirmed'}</dd>
+                  <dd>{pack.sizeLabel ?? CONTACT_CTA.label}</dd>
                 </div>
                 <div>
                   <dt>Allergens</dt>
-                  <dd>{recipe.allergens ? recipe.allergens.join(', ') : 'To be confirmed'}</dd>
+                  <dd>{recipe.allergens ? recipe.allergens.join(', ') : 'Ask us before you order'}</dd>
                 </div>
                 <div>
                   <dt>Storage</dt>
@@ -102,7 +103,7 @@ export function SignatureDrink({ recipe, heading, summary = false }: { recipe: R
                   ))}
                 </ul>
               ) : (
-                <p>Pop-up pickup only. The first confirmed dates will be listed on Find Us.</p>
+                <p>{getAvailabilityStatement()}</p>
               )}
             </>
           )}
@@ -114,8 +115,8 @@ export function SignatureDrink({ recipe, heading, summary = false }: { recipe: R
               </ButtonLink>
             ) : (
               <>
-                <ButtonLink to={preorderable ? `/find-us#${preorderable.id}` : upcoming.length ? '/find-us' : '/find-us#updates'} variant="sun" size="lg">
-                  {preorderable ? 'Reserve for pickup' : upcoming.length ? 'Find a pop-up' : 'Get launch updates'}
+                <ButtonLink to={preorderable ? `/find-us#${preorderable.id}` : upcoming.length ? '/find-us' : CONTACT_CTA.to} variant="sun" size="lg">
+                  {preorderable ? 'Reserve for pickup' : upcoming.length ? 'Find a pop-up' : CONTACT_CTA.label}
                 </ButtonLink>
                 <ButtonLink to="/events" variant="on-forest-secondary" size="lg">
                   Order for an event
@@ -143,11 +144,11 @@ export function DrinkPending({ heading }: { heading?: string }) {
         </div>
         <div className="drink__body">
           {heading && <h2 className="pop">{heading}</h2>}
-          <Title id="drink-pending">Our first Fruit Refresher is being finalised.</Title>
-          <p className="drink__taste">The recipe, price and pack size will appear here once approved.</p>
+          <Title id="drink-pending">Our next Fruit Refresher is on its way.</Title>
+          <p className="drink__taste">Want to try one? Get in touch.</p>
           <div className="cluster">
-            <ButtonLink to="/find-us#updates" variant="on-forest" size="lg">
-              Get launch updates
+            <ButtonLink to={CONTACT_CTA.to} variant="on-forest" size="lg">
+              {CONTACT_CTA.label}
             </ButtonLink>
           </div>
         </div>

@@ -18,11 +18,3 @@ export function DraftBadge({ what = 'content' }: { what?: string }) {
     </Badge>
   );
 }
-
-export function IllustrativeBadge() {
-  return (
-    <Badge variant="outline" title="Design reference, not a photograph of the purchasable product.">
-      Illustrative
-    </Badge>
-  );
-}

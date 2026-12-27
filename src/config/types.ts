@@ -7,6 +7,8 @@
  *  - Anything customer-facing carries a `status` so drafts are never shown in production.
  */
 
+import type { Photo } from './content';
+
 export type ReviewStatus = 'approved' | 'draft';
 
 export interface ImageAsset {
@@ -17,7 +19,7 @@ export interface ImageAsset {
   widths: number[];
   /** Intrinsic aspect ratio as "w/h", used to reserve space and avoid layout shift. */
   aspect: string;
-  /** true for AI/3D renders; the UI labels them "illustrative". false for real photographs. */
+  /** true for AI/3D renders, false for real photographs. */
   illustrative: boolean;
 }
 
@@ -36,20 +38,17 @@ export interface Base {
   tasteNote: string;
   /** Full ingredient list (no proportions). */
   ingredients: Ingredient[];
-  /** Colour used by the stage illustration for the liquid. */
-  liquidColor: { top: string; bottom: string };
   status: ReviewStatus;
 }
-
-export type FruitCut = 'cube' | 'slice' | 'wedge' | 'segment' | 'chunk';
 
 export interface Fruit {
   id: string;
   name: string;
-  cut: FruitCut;
   /** Shown on the menu, e.g. "Seedless watermelon cubes". */
   portionLabel: string;
   available: boolean;
+  /** Photo added in /admin; replaces the built-in cut-out. */
+  photo?: Photo | null;
   status: ReviewStatus;
 }
 
@@ -91,8 +90,8 @@ export interface Recipe {
   /** Plain-language taste description — crisp, citrus-forward, mellow, fruity … only when true. */
   taste: string;
   tasteTags: string[];
-  /** Actual product photograph. null until one exists; a labelled illustration is used meanwhile. */
-  photo: ImageAsset | null;
+  /** Actual product photograph, added in /admin. null until one exists; an illustration is used meanwhile. */
+  photo: Photo | null;
   illustration: ImageAsset | null;
   /** Optional transparent can. Without one the photo or illustration is shown instead. */
   cutout?: Cutout;
@@ -194,17 +193,6 @@ export interface Registration {
   registeredAddress: string | null;
 }
 
-export interface Care {
-  preparation: string | null;
-  storage: string | null;
-  consumeWithin: string | null;
-  allergens: string | null;
-  batchIdentification: string | null;
-  /** Real photographs of preparation standards (never renders). */
-  photos: ImageAsset[];
-  lastReviewed: string | null;
-}
-
 export interface EventOrders {
   /** e.g. "Currently serving events of up to N drinks" — null until decided. */
   capacityNote: string | null;
@@ -224,6 +212,10 @@ export interface Episode {
   summary: string;
   video: { src: string; type: string } | null;
   poster: ImageAsset | null;
+  /** Link to the episode on Instagram, set in /admin. */
+  instagramUrl: string | null;
+  /** Cover photo added in /admin; replaces `poster`. */
+  photo?: Photo | null;
   /** Captions are burned into the approved edits; transcript is shown as text for accessibility. */
   captionsBurnedIn: boolean;
   transcript: string[] | null;
@@ -240,7 +232,6 @@ export interface FutureRange {
 
 export interface FeatureFlags {
   preorders: boolean;
-  customization: boolean;
   bulkBookings: boolean;
   vending: boolean;
   /** Show draft content. 'dev' = only in `vite dev`; true = also in builds (staging). */
@@ -270,8 +261,8 @@ export interface SiteConfig {
     bases: Base[];
     fruits: Fruit[];
     extras: Extra[];
-    /** Fixed portion rules for the builder. */
-    portions: { maxFruits: number; maxExtras: number };
+    /** Rules for the builder. maxFruits null = no limit. */
+    portions: { maxFruits: number | null; maxExtras: number };
   };
   recipes: Recipe[];
   collections: Collection[];
@@ -282,9 +273,11 @@ export interface SiteConfig {
   sales: Sales;
   contact: Contact;
   registration: Registration;
-  care: Care;
   eventOrders: EventOrders;
   episodes: Episode[];
+  /** Photo on the Our Story page and photo gallery on the home page, both set in /admin. */
+  storyPhoto: Photo | null;
+  gallery: Photo[];
   futureRanges: FutureRange[];
   /** Approximate map centre & label for the brand's home base (public city only). */
   homeBase: { city: string; state: string; lat: number; lng: number } | null;

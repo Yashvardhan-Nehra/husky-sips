@@ -4,15 +4,17 @@ import { track, EVENTS } from '@/lib/analytics';
 import { Icon } from '@/components/ui/Icon';
 import { Badge, DraftBadge } from '@/components/ui/Badge';
 import { draftsVisible } from '@/config/selectors';
+import { EpisodeCover } from './EpisodeCover';
 import { Mascot } from '@/components/ui/Mascot';
 
-/** Click-to-load video: poster first, media only when the viewer asks for it. No autoplay audio. */
+const COVER_SIZES = '(max-width: 799px) 90vw, 360px';
+
+/** Opens the episode on Instagram. Without a link, the video file loads only when the viewer asks for it. */
 export function EpisodePlayer({ episode, transcript }: { episode: Episode; transcript: string[] | null }) {
   const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
   const poster = episode.poster;
   const posterSrc = poster ? `/assets/reference/${poster.name}-${Math.max(...poster.widths)}.jpg` : undefined;
-  const posterSet = poster ? poster.widths.map((w) => `/assets/reference/${poster.name}-${w}.webp ${w}w`).join(', ') : undefined;
 
   function start() {
     setPlaying(true);
@@ -22,19 +24,23 @@ export function EpisodePlayer({ episode, transcript }: { episode: Episode; trans
   return (
     <article className="episode" aria-labelledby={`ep-${episode.id}`}>
       <div className="episode__player">
-        {episode.video && !failed ? (
+        {episode.instagramUrl ? (
+          <>
+            <EpisodeCover episode={episode} sizes={COVER_SIZES} />
+            <a className="episode__play" href={episode.instagramUrl} target="_blank" rel="noopener noreferrer" onClick={() => track(EVENTS.EPISODE_PLAYED, { episode: episode.id })} aria-label={`Watch episode ${episode.number} on Instagram: ${episode.title}`}>
+              <span className="episode__play-btn">
+                <Icon name="play" /> Watch on Instagram
+              </span>
+            </a>
+          </>
+        ) : episode.video && !failed ? (
           playing ? (
             <video controls autoPlay playsInline preload="metadata" poster={posterSrc} onError={() => setFailed(true)} aria-label={`Episode ${episode.number}: ${episode.title}`}>
               <source src={episode.video.src} type={episode.video.type} />
             </video>
           ) : (
             <>
-              {poster && (
-                <picture>
-                  <source type="image/webp" srcSet={posterSet} sizes="(max-width: 799px) 90vw, 360px" />
-                  <img src={posterSrc} alt={poster.alt} width={720} height={1280} loading="lazy" decoding="async" />
-                </picture>
-              )}
+              <EpisodeCover episode={episode} sizes={COVER_SIZES} />
               <button type="button" className="episode__play" onClick={start} aria-label={`Play episode ${episode.number}: ${episode.title}`}>
                 <span className="episode__play-btn">
                   <Icon name="play" /> Play episode {episode.number}
@@ -55,8 +61,8 @@ export function EpisodePlayer({ episode, transcript }: { episode: Episode; trans
         <div className="episode__meta">
           <Badge variant="citrus">Episode {episode.number}</Badge>
           {episode.durationSec && <span className="small muted">{Math.round(episode.durationSec / 60)} min</span>}
-          {episode.captionsBurnedIn && <span className="small muted">Captions on screen</span>}
-          {draftsVisible() && episode.status === 'draft' && <DraftBadge what="episode cut" />}
+          {!episode.instagramUrl && episode.captionsBurnedIn && <span className="small muted">Captions on screen</span>}
+          {draftsVisible() && episode.status === 'draft' && <DraftBadge what="episode" />}
         </div>
         <h3 id={`ep-${episode.id}`} style={{ marginTop: 8 }}>
           {episode.title}

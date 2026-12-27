@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
+import { canTextSize } from '@/lib/canText';
 
-export const CAN_ART = { src: '/assets/play/can.webp', width: 423, height: 873 } as const;
+const CLEAR_CAN = { src: '/assets/play/can-clear.webp', width: 459, height: 918 } as const;
 
 const BODY = 'M45 40C42 100 8 112 6 172V800C8 850 100 870 212 870C324 870 415 850 417 800V172C415 112 381 100 378 40';
 
@@ -26,15 +27,18 @@ export function PendingCan({ children }: { children: ReactNode }) {
   );
 }
 
-/** The can with a personalised label on it. */
-export function NameCan({ name, eager = false }: { name: string; eager?: boolean }) {
+/** The clear can with the logo printed straight on it, and the name printed under the logo. */
+export function NameCan({ name, logo = null, eager = false, children }: { name: string; logo?: string | null; eager?: boolean; children?: ReactNode }) {
+  const text = name.trim() || 'Your name here';
   return (
     <div className="name-can">
-      <img src={CAN_ART.src} width={CAN_ART.width} height={CAN_ART.height} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" />
-      <div className="can-label">
-        <img src="/assets/brand/huskysips-logo.png" width={512} height={582} alt="" loading="lazy" decoding="async" />
-        <span>{name.trim() || 'Your name here'}</span>
+      <img src={CLEAR_CAN.src} width={CLEAR_CAN.width} height={CLEAR_CAN.height} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+      <div className={logo ? 'name-can__print name-can__print--two' : 'name-can__print'}>
+        <img className="name-can__logo" src="/assets/brand/huskysips-logo.png" width={512} height={582} alt="" decoding="async" />
+        {logo && <img className="name-can__own" src={logo} alt="" />}
+        <span style={{ fontSize: `${canTextSize(text, logo ? 1 : 3)}cqi` }}>{text}</span>
       </div>
+      {children}
     </div>
   );
 }

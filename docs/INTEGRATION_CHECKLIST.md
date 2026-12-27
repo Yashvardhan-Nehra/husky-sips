@@ -1,11 +1,13 @@
 # Integration checklist
 
-Work through these before `npm run build` is deployed publicly.
+## Admin page (required for `/admin`)
+- [ ] Set `ADMIN_PASSWORD` and connect a public Blob store in Vercel, then redeploy (see README, "Admin page").
+- [ ] Optional: add a Vercel Firewall rate limit for `/api/admin/session`. The built-in limit counts per server instance.
 
 ## Forms (required)
 - [ ] Provide a backend or form service that accepts `POST` JSON and replies `2xx` with `{"ok":true,"id":"…"}`.
       Payload shape: `{ kind, submittedAt, turnstileToken, ...fields }` where `kind` ∈
-      `event-enquiry | community-request | launch-updates | future-range-interest | reservation-request`.
+      `event-enquiry | community-request | reservation-request`.
       Event enquiries may include `logo: { name, type, size, dataUrl }` (≤ 5 MB).
 - [ ] Set `VITE_FORMS_ENDPOINT` in `.env.local` / hosting env. Until then the site shows an honest "not connected" state.
 - [ ] Rate-limit and validate server-side (never trust the client); store only what the privacy policy says.
@@ -21,7 +23,7 @@ Work through these before `npm run build` is deployed publicly.
 ## Analytics
 - [ ] Either push `window.dataLayer` into your tag manager, or set `VITE_ANALYTICS_ENDPOINT` (JSON beacon).
       Events: `menu_viewed`, `popup_selected`, `reservation_started`, `reservation_completed` (request received, not a sale),
-      `event_enquiry_submitted`, `future_range_interest_submitted`, `community_request_submitted`, `updates_signup_submitted`,
+      `event_enquiry_submitted`, `community_request_submitted`,
       `saved_sip_shared`, `episode_played`. No event is ever treated as a sale.
 - [ ] Update the Privacy page with the provider actually used.
 
@@ -33,8 +35,7 @@ Work through these before `npm run build` is deployed publicly.
 - [ ] Once the form, analytics and video hosts are known, replace `https:` in the CSP `connect-src` and `media-src`
       with those exact hosts. A new third-party script (e.g. a tag manager) must also be added to `script-src`.
 - [ ] Cache: immutable for `/assets/*` hashed files; `no-store` on form endpoints.
-- [ ] Video: host `episode-*.mp4` on a CDN or an unlisted video platform and update `episodes[].video.src`;
-      the local files are git-ignored. Consider 720p + adaptive if a platform is used.
+- [x] Video: episodes open on Instagram (links set in `/admin`), so no video hosting is needed.
 - [ ] Favicon / OG image: replace `public/favicon.svg` and set an **absolute** `og:image` URL in `index.html` once the logo and a real product photo exist.
 
 ## Content & config
@@ -48,6 +49,6 @@ Work through these before `npm run build` is deployed publicly.
 - [ ] Confirm the hero `<picture>` renditions exist (`npm run assets:images`) before deploying.
 
 ## Accessibility checks
-- [ ] Keyboard-only pass of header, forms, map pins (Enter/Space), builder, label tool.
+- [ ] Keyboard-only pass of header, forms, map pins (Enter/Space), builder, name-on-the-can tool, `/admin`.
 - [ ] Screen-reader pass: form errors announce; success/error status regions announce.
 - [ ] `prefers-reduced-motion` stops all movement and still shows every section.

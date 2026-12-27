@@ -3,12 +3,12 @@ import { isVisible } from '@/config/selectors';
 import { milestones, storyIntro, transcripts, vendingAmbition } from '@/content/story';
 import { usePageMeta } from '@/lib/hooks';
 import { Section } from '@/components/ui/Section';
+import { PhotoCard } from '@/components/ui/PhotoCard';
 import { Picture } from '@/components/ui/Picture';
 import { Badge } from '@/components/ui/Badge';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { EpisodePlayer } from '@/components/story/EpisodePlayer';
 import { ProgressTracker } from '@/components/story/ProgressTracker';
-import { InterestForm } from '@/components/forms/InterestForm';
 import type { ImageAsset } from '@/config/types';
 import { formatDateShort } from '@/lib/format';
 
@@ -29,13 +29,12 @@ export default function Story() {
                 {p}
               </p>
             ))}
-            <p className="fine">Founder imagery stays faceless until approved photographs are available.</p>
           </div>
-          <Picture image={STORY_ART} priority sizes="(max-width: 899px) 70vw, 360px" />
+          {siteConfig.storyPhoto ? <PhotoCard photo={siteConfig.storyPhoto} priority /> : <Picture image={STORY_ART} priority sizes="(max-width: 899px) 70vw, 360px" />}
         </div>
       </section>
 
-      <Section eyebrow="Episodes" title="The process, as it happens." intro="Short episodes from Tarun’s kitchen and the market. Captions are on screen; transcripts are below each video.">
+      <Section eyebrow="Episodes" title="The process, as it happens." intro="Short episodes from Tarun’s kitchen and the market.">
         {episodes.length ? (
           <div className="episodes">
             {episodes.map((ep) => (
@@ -43,7 +42,7 @@ export default function Story() {
             ))}
           </div>
         ) : (
-          <EmptyState title="Episode 1 is on its way." body="The first episode will appear here once the final cut is approved." />
+          <EmptyState title="Episode 1 is on its way." body="Follow along here and on Instagram." />
         )}
       </Section>
 
@@ -66,7 +65,7 @@ export default function Story() {
         </div>
       </Section>
 
-      <Section eyebrow="What’s next" title="Future ranges" intro="Three directions we are exploring after the signature Fruit Refreshers. All in development — no dates, no orders.">
+      <Section eyebrow="What’s next" title="Future ranges" intro="Three directions we are exploring after the Fruit Refreshers.">
         <div className="grid grid--3" style={{ marginBottom: 32 }}>
           {siteConfig.futureRanges.map((r) => (
             <div className="range-card" key={r.id}>
@@ -78,15 +77,12 @@ export default function Story() {
             </div>
           ))}
         </div>
-        <div className="grid grid--2">
-          <InterestForm ranges={siteConfig.futureRanges} />
-          <div className="card card--flat">
-            <Badge variant="outline">Ambition, not a product</Badge>
-            <h3 style={{ marginTop: 12 }}>{vendingAmbition.title}</h3>
-            <p className="muted" style={{ margin: 0 }}>
-              {vendingAmbition.body}
-            </p>
-          </div>
+        <div className="card card--flat">
+          <Badge variant="outline">Ambition, not a product</Badge>
+          <h3 style={{ marginTop: 12 }}>{vendingAmbition.title}</h3>
+          <p className="muted" style={{ margin: 0 }}>
+            {vendingAmbition.body}
+          </p>
         </div>
       </Section>
     </>

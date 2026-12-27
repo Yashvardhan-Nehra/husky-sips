@@ -8,7 +8,7 @@ export function ReviewBanner({ reviewed, lastUpdated }: { reviewed: boolean; las
   return (
     <Notice>
       <p>
-        <strong>Draft — under business review.</strong> Highlighted items are placeholders. This text has not been approved for reliance and will be finalised before launch.
+        <strong>Draft — under business review.</strong> Highlighted items are placeholders. This text has not been approved for reliance yet.
       </p>
     </Notice>
   );

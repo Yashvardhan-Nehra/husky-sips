@@ -1,7 +1,7 @@
-import { defineConfig, type Plugin } from 'vite';
+import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { fileURLToPath, URL } from 'node:url';
-import { appendFile, mkdir, readdir, rm } from 'node:fs/promises';
+import { appendFile, mkdir, readdir, readFile, rm } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
 import path from 'node:path';
 
@@ -62,6 +62,52 @@ function devEndpoints(): Plugin {
   };
 }
 
+const API_ROUTES = ['/api/content', '/api/admin/session', '/api/admin/content', '/api/admin/photo'];
+const DEV_ADMIN_PASSWORD = 'husky-dev-only'; // for localhost; the live password is set in Vercel
+
+/** Runs the same /api functions Vercel runs, keeping content and photos in .local/admin. */
+function devApi(): Plugin {
+  return {
+    name: 'huskysips-dev-api',
+    apply: 'serve',
+    configureServer(server) {
+      process.env.HUSKY_LOCAL_ADMIN = 'true';
+      process.env.ADMIN_PASSWORD ||= loadEnv('development', server.config.root, '').ADMIN_PASSWORD || DEV_ADMIN_PASSWORD;
+      server.middlewares.use(async (req, res, next) => {
+        const url = new URL(req.url ?? '/', `http://${req.headers.host ?? 'localhost'}`);
+        const photo = /^\/api\/local-photo\/([\w-]+\.(jpg|png|webp))$/.exec(url.pathname);
+        try {
+          if (photo) {
+            res.setHeader('Content-Type', photo[2] === 'jpg' ? 'image/jpeg' : `image/${photo[2]}`);
+            res.end(await readFile(path.join(server.config.root, '.local/admin', photo[1]!)));
+            return;
+          }
+          if (!API_ROUTES.includes(url.pathname)) return next();
+          const handlers = (await server.ssrLoadModule(`${url.pathname}.ts`)) as Record<string, ((r: Request) => Response | Promise<Response>) | undefined>;
+          const method = req.method ?? 'GET';
+          const handler = handlers[method];
+          if (!handler) {
+            res.statusCode = 405;
+            res.end();
+            return;
+          }
+          const chunks: Buffer[] = [];
+          for await (const c of req) chunks.push(c as Buffer);
+          const headers = Object.entries(req.headers).filter((h): h is [string, string] => typeof h[1] === 'string');
+          const reply = await handler(new Request(url, { method, headers, body: method === 'GET' || method === 'DELETE' ? undefined : Buffer.concat(chunks) }));
+          res.statusCode = reply.status;
+          reply.headers.forEach((v, k) => res.setHeader(k, v));
+          res.end(Buffer.from(await reply.arrayBuffer()));
+        } catch (e) {
+          server.config.logger.error(String(e));
+          res.statusCode = photo ? 404 : 500;
+          res.end();
+        }
+      });
+    },
+  };
+}
+
 /** README files beside the assets in public/ are notes for maintainers; keep them off the live site. */
 function omitInternalNotes(): Plugin {
   let outDir = '';
@@ -79,7 +125,7 @@ function omitInternalNotes(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), devEndpoints(), omitInternalNotes()],
+  plugins: [react(), devEndpoints(), devApi(), omitInternalNotes()],
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },

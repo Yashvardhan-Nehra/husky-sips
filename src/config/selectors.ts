@@ -22,6 +22,11 @@ export function getBase(id: string): Base | undefined {
 export function getFruit(id: string): Fruit | undefined {
   return siteConfig.catalog.fruits.find((f) => f.id === id);
 }
+/** The base, once its name is approved. */
+export function getShownBase(id: string): Base | null {
+  const base = getBase(id);
+  return base && isVisible(base.status) ? base : null;
+}
 export function getExtra(id: string | null): Extra | undefined {
   return id ? siteConfig.catalog.extras.find((e) => e.id === id) : undefined;
 }
@@ -30,6 +35,10 @@ export function getVisibleBases(): Base[] {
 }
 export function getVisibleFruits(): Fruit[] {
   return siteConfig.catalog.fruits.filter((f) => isVisible(f.status));
+}
+/** Fruits customers can pick today. */
+export function getAvailableFruits(): Fruit[] {
+  return getVisibleFruits().filter((f) => f.available);
 }
 export function getVisibleExtras(): Extra[] {
   return siteConfig.catalog.extras.filter((e) => isVisible(e.status));
@@ -100,17 +109,19 @@ export interface Cta {
   to: string;
 }
 
+export const CONTACT_CTA: Cta = { label: 'Contact us', to: '/contact' };
+
 export function getPrimaryCta(): Cta {
   return hasConfirmedPopUp()
     ? { label: 'Find the next pop-up', to: '/find-us' }
-    : { label: 'Get launch updates', to: '/find-us#updates' };
+    : CONTACT_CTA;
 }
 
 export const SECONDARY_CTA: Cta = { label: 'Plan an event', to: '/events' };
 
 export function getAvailabilityStatement(): string {
   if (hasConfirmedPopUp()) return 'Available at selected local pop-ups.';
-  return 'Launching at selected local pop-ups. Dates to be announced.';
+  return 'Contact us to order, or to find our next pop-up.';
 }
 
 /* ---------- Contact / registration ---------- */
