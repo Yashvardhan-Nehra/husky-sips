@@ -8,7 +8,6 @@ export default function Faqs() {
     <>
       <section className="page-hero">
         <div className="container">
-          <span className="eyebrow">Questions</span>
           <h1>Frequently asked</h1>
           <p className="lead">Short, honest answers. If yours is not here, send it through the Contact page.</p>
         </div>

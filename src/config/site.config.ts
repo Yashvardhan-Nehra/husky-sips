@@ -83,6 +83,7 @@ export const siteConfig: SiteConfig = {
         aspect: '3/4',
         illustrative: true,
       },
+      cutout: { src: '/assets/play/can.webp', width: 423, height: 873, alt: 'Illustration of a clear HuskySips can filled with watermelon and kiwi pieces' },
       allergens: null,
       storage: null,
       status: 'draft',

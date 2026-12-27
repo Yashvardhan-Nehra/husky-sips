@@ -3,15 +3,12 @@ import { siteConfig } from '@/config/site.config';
 import { getVisibleRecipes } from '@/config/selectors';
 import { usePageMeta } from '@/lib/hooks';
 import { Section } from '@/components/ui/Section';
-import { Picture } from '@/components/ui/Picture';
 import { Icon } from '@/components/ui/Icon';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { LabelPreview } from '@/components/label/LabelPreview';
 import { EventEnquiryForm, type ServiceFormat } from '@/components/forms/EventEnquiryForm';
-import type { ImageAsset } from '@/config/types';
-
-const HERO_ART: ImageAsset = { name: 'kiwi-citrus-splash', alt: 'Illustration of a HuskySips can with kiwi and orange pieces in a warm citrus splash', widths: [640, 1080], aspect: '3/4', illustrative: true };
+import { NameCan } from '@/components/play/Can';
 
 const OCCASIONS = [
   { title: 'Corporate gatherings', body: 'Offsites, launches and Friday wind-downs. Cans with your team’s name or event, kept chilled for the moment.', icon: 'spark' as const },
@@ -37,21 +34,21 @@ export default function Events() {
       <section className="events-hero">
         <div className="container events-hero__grid">
           <div>
-            <span className="eyebrow" style={{ color: 'var(--on-forest-accent)' }}>
-              Events & Bulk
-            </span>
             <h1>Your occasion. Your name. Your HuskySips.</h1>
             <p className="lead">Personalised labels on our validated signature drinks. We start with what we know we can make well, and tell you exactly what we can do for your date.</p>
             <div className="cluster">
-              <a className="btn btn--on-forest btn--lg" href="#enquiry">
+              <a className="btn btn--primary btn--lg" href="#enquiry">
                 Start an enquiry <Icon name="arrow" className="btn__icon" />
               </a>
-              <a className="btn btn--on-forest-secondary btn--lg" href="#label">
+              <a className="btn btn--secondary btn--lg" href="#label">
                 Preview a label
               </a>
             </div>
           </div>
-          <Picture image={HERO_ART} sizes="(max-width: 899px) 80vw, 420px" />
+          <div className="events-hero__can">
+            <NameCan name="" eager />
+            <span className="art-note">Illustrative render</span>
+          </div>
         </div>
       </section>
 

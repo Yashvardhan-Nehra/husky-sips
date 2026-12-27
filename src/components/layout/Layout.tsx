@@ -5,6 +5,7 @@ import { useScrollManager } from '@/lib/hooks';
 import { LoadingState } from '@/components/ui/EmptyState';
 import { Header } from './Header';
 import { Footer } from './Footer';
+import { ThumbBar } from './ThumbBar';
 
 export function Layout() {
   useScrollManager();
@@ -20,6 +21,7 @@ export function Layout() {
         </Suspense>
       </main>
       <Footer />
+      <ThumbBar />
       {draftsVisible() && (
         <div className="dev-ribbon" aria-hidden="true">
           Preview: draft content visible

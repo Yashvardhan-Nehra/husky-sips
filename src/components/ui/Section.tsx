@@ -4,7 +4,7 @@ interface Props extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
   eyebrow?: string;
   title?: ReactNode;
   intro?: ReactNode;
-  tone?: 'default' | 'forest' | 'leaf';
+  tone?: 'default' | 'forest' | 'leaf' | 'sun';
   tight?: boolean;
   center?: boolean;
   children: ReactNode;
@@ -19,7 +19,7 @@ export function Section({ eyebrow, title, intro, tone = 'default', tight, center
         {(eyebrow || title || intro) && (
           <div className={['section-head', center ? 'section-head--center' : ''].join(' ').trim()}>
             {eyebrow && <span className="eyebrow">{eyebrow}</span>}
-            {title && <h2>{title}</h2>}
+            {title && <h2 className="pop">{title}</h2>}
             {intro && <p className="lead">{intro}</p>}
           </div>
         )}

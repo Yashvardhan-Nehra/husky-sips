@@ -53,7 +53,7 @@ export function getRecipe(id: string): Recipe | undefined {
   return siteConfig.recipes.find((r) => r.id === id);
 }
 
-/** The single recipe featured in the hero and the assembly animation. */
+/** The single recipe featured in the home page's drink band. */
 export function getFeaturedRecipe(): Recipe | null {
   return getVisibleRecipes()[0] ?? null;
 }

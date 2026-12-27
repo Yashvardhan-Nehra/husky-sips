@@ -1,5 +1,5 @@
 /**
- * Asset manifest for the scroll-driven assembly stage.
+ * Asset manifest for the drink drawing.
  *
  * Every layer renders from a built-in vector illustration unless `src` points at a supplied
  * transparent raster (PNG/WebP) or SVG of the given size. Sizes are in stage units — the stage
@@ -17,8 +17,7 @@ export type StageLayerId =
   | 'lid'
   | `fruit:${string}`
   | `extra:${string}`
-  | 'poster'
-  | 'static-steps';
+  | 'poster';
 
 export interface StageLayer {
   id: StageLayerId;
@@ -47,7 +46,6 @@ export const STAGE_LAYERS: StageLayer[] = [
   { id: 'container-front', label: 'Container front highlights / reflection', src: null, size: { width: 180, height: 330 }, format: 'png-alpha', notes: 'Specular highlights and condensation, mostly transparent.' },
   { id: 'lid', label: 'Lid (separate)', src: null, size: { width: 190, height: 50 }, format: 'png-alpha', notes: 'Metal lid, seated pose.' },
   { id: 'poster', label: 'Finished-product poster', src: '/assets/reference/pedestal-1080.webp', size: { width: 1080, height: 1440 }, format: 'webp-alpha', notes: 'Used for the reduced-motion/static version. Currently the illustrative render; replace with an approved product photograph.' },
-  { id: 'static-steps', label: 'Static reduced-motion explanation', src: null, size: { width: 0, height: 0 }, format: 'svg', notes: 'Rendered as an ordered list of steps alongside the poster (see StaticAssembly).' },
 ];
 
 export function getStageLayer(id: StageLayerId): StageLayer | undefined {

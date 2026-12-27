@@ -25,7 +25,6 @@ export default function PolicyPage({ policyId }: { policyId: string }) {
     <>
       <section className="page-hero">
         <div className="container">
-          <span className="eyebrow">Good to know</span>
           <h1>{policy.title}</h1>
           <p className="lead">{policy.intro}</p>
         </div>

@@ -1,6 +1,5 @@
 /**
- * Shared geometry and timing for the assembly stage. Both the scroll timeline and the static
- * "final pose" use these numbers so the poses always match.
+ * Geometry of the drink drawing used by the "choose your base" preview.
  */
 export const STAGE = {
   width: 420,
@@ -30,22 +29,6 @@ export const POUR_LEVEL = 0.74;
 /** Extra level added per fruit piece (displacement). */
 export const DISPLACEMENT_PER_FRUIT = 0.035;
 export const EXTRA_DISPLACEMENT = 0.012;
-
-/** Timeline positions (percent of scroll). */
-export const T = {
-  introStart: 0,
-  introEnd: 15,
-  pourStart: 15,
-  pourEnd: 35,
-  fruitStart: 35,
-  fruitEnd: 65,
-  extraStart: 65,
-  extraEnd: 78,
-  lidStart: 78,
-  lidEnd: 90,
-  heroStart: 90,
-  heroEnd: 100,
-} as const;
 
 export function finalLevel(fruitCount: number, hasExtra: boolean): number {
   return Math.min(0.9, POUR_LEVEL + fruitCount * DISPLACEMENT_PER_FRUIT + (hasExtra ? EXTRA_DISPLACEMENT : 0));

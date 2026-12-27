@@ -31,7 +31,7 @@ Global identity = deep green + green-black + warm off-white. Tokens live in `src
 Never use sage, leaf or any ingredient "secondary" colour for small body text on cream.
 
 ### Recipe palettes
-Each drink is coloured from its own ingredients (`src/config/palette.ts`). The strongest pigment leads, the next supports, and any leafy ingredient becomes the botanical accent. Palettes are injected as `--rp-*` custom properties on the recipe card, the assembly and the hero; everything else stays in the global palette.
+Each drink is coloured from its own ingredients (`src/config/palette.ts`). The strongest pigment leads, the next supports, and any leafy ingredient becomes the botanical accent. Palettes are injected as `--rp-*` custom properties on the drink band; everything else stays in the global palette.
 
 | Recipe / ingredient | Primary | Secondary | Botanical | Backgrounds |
 | --- | --- | --- | --- | --- |
@@ -49,9 +49,22 @@ Rules enforced by `src/test/palette.test.ts`: primary/hover fills carry warm-whi
 Fredoka (display, 500–700) for headings and buttons; Nunito (body) for everything else. No handwritten body text, no thin weights.
 
 ## Motion
-- Scroll-linked assembly uses normal scrolling (sticky stage, GSAP scrub). No scroll hijacking, no autoplay audio, no flashing.
-- `prefers-reduced-motion`: static poster + numbered steps + skip link.
-- Mascot: small, in loading/empty/confirmation states only. Never handling food or in the preparation area.
+- Loose fruit floats, crayon scribbles jitter, sections pop in and the puppy rises as you scroll. All plain CSS in the last block of `src/styles/play.css`. No scroll hijacking, no autoplay audio, no flashing.
+- `prefers-reduced-motion`: everything above stops and the finished picture shows straight away.
+
+## Fruit bands
+Full-width coloured sections with bubbly edges. Text colours are fixed per band and checked at 4.5 : 1 or better:
+
+| Band | Colour | Text |
+| --- | --- | --- |
+| Drink | the recipe's own primary (`--rp-primary`), else `--melon` #B9383A | cream |
+| Events | `--sun` #F2C14E | forest, never muted grey |
+| Updates | `--kiwi` #4A7324 | cream |
+| Drop the fruit in, builder | `--kiwi-tint` #DFE7D0 | forest |
+
+## Mascot
+- The supplied puppy only, never redrawn. Used in loading, empty and confirmation states, on the can label, and once per home page, peeking over a section edge.
+- Never handling food or in the preparation area.
 
 ## Images
 - Every supplied render is `illustrative: true` and badged "Illustrative"; real photographs are `illustrative: false`.

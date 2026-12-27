@@ -2,7 +2,7 @@
 
 **Sip the drink. Eat the fruit.** Launch site for HuskySips, an early-stage Indian fruit-drink brand.
 
-React 19 + TypeScript + Vite, GSAP ScrollTrigger for the scroll-linked assembly, no CSS framework.
+React 19 + TypeScript + Vite, plain CSS (animations included), no CSS framework.
 Everything a non-developer may need to change lives in one config file and a handful of content files.
 
 ## Quick start

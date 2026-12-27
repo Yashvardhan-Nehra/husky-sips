@@ -2,7 +2,7 @@ import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { Icon, type IconName } from './Icon';
 
-type Variant = 'primary' | 'secondary' | 'accent' | 'citrus' | 'ghost' | 'on-forest' | 'on-forest-secondary';
+type Variant = 'primary' | 'secondary' | 'accent' | 'citrus' | 'ghost' | 'on-forest' | 'on-forest-secondary' | 'sun' | 'melon';
 type Size = 'sm' | 'md' | 'lg';
 
 function cls(variant: Variant, size: Size, block: boolean | undefined, extra?: string) {

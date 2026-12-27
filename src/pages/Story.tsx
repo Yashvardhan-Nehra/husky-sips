@@ -23,7 +23,6 @@ export default function Story() {
       <section className="story-hero">
         <div className="container page-hero--with-art">
           <div>
-            <span className="eyebrow">Our Story</span>
             <h1>{storyIntro.headline}</h1>
             {storyIntro.paragraphs.map((p, i) => (
               <p key={i} className={i === 0 ? 'lead' : undefined}>
@@ -32,7 +31,7 @@ export default function Story() {
             ))}
             <p className="fine">Founder imagery stays faceless until approved photographs are available.</p>
           </div>
-          <Picture image={STORY_ART} sizes="(max-width: 899px) 70vw, 360px" />
+          <Picture image={STORY_ART} priority sizes="(max-width: 899px) 70vw, 360px" />
         </div>
       </section>
 

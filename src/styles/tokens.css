@@ -42,6 +42,13 @@
   --muted: #4f5d55;         /* secondary text (6.3:1 on cream) */
   --white: #ffffff;
 
+  /* ---------- Fruit colours: full-width bands and highlights ---------- */
+  --melon: #b9383a;         /* Watermelon red — drink band, phone call to action (cream text 5.2:1) */
+  --melon-ink: #8e2628;     /* red text on cream (7.8:1) */
+  --sun: #f2c14e;           /* Pineapple yellow — events band, highlights; forest text only (9:1) */
+  --kiwi: #4a7324;          /* Kiwi green — updates band (cream text 5.1:1) */
+  --kiwi-tint: #dfe7d0;     /* pale kiwi wash */
+
   /* Aliases kept for existing rules */
   --leaf: #73905f;          /* decorative mid green (3.2:1 on cream) — never small text */
   --leaf-ink: var(--sage-ink);
@@ -92,6 +99,9 @@
   --radius-lg: 24px;
   --radius-xl: 32px;
   --radius-pill: 999px;
+  --wobble: 30px 25px 32px 24px / 27px 31px 25px 30px;  /* hand-cut corners: buttons, cards, fields */
+  --pebble: 52% 48% 46% 54% / 50% 54% 46% 50%;          /* hand-drawn circle: round buttons */
+  --blob: 58% 42% 55% 45% / 48% 56% 44% 52%;            /* picture mask */
 
   --shadow-sm: 0 1px 2px rgba(20, 43, 33, 0.06), 0 2px 8px rgba(20, 43, 33, 0.06);
   --shadow: 0 2px 6px rgba(20, 43, 33, 0.06), 0 12px 32px rgba(20, 43, 33, 0.1);
@@ -109,7 +119,7 @@
 
   --container: 1200px;
   --gutter: 16px;
-  --header-h: 68px;
+  --header-h: 76px;
   --touch: 44px;
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -119,7 +129,7 @@
 @media (min-width: 768px) {
   :root {
     --gutter: 32px;
-    --header-h: 76px;
+    --header-h: 92px;
   }
 }
 
@@ -175,8 +185,8 @@ h2,
 h3,
 h4 {
   font-family: var(--font-display);
-  font-weight: 600;
-  line-height: 1.1;
+  font-weight: 700;
+  line-height: 1.04;
   letter-spacing: -0.01em;
   color: var(--forest);
   margin: 0 0 var(--space-4);
@@ -184,13 +194,14 @@ h4 {
 }
 
 h1 {
-  font-size: clamp(2.25rem, 2rem + 2.2vw, 3.75rem);
+  font-size: clamp(2.9rem, 2.2rem + 3.2vw, 4.9rem);
 }
 h2 {
-  font-size: clamp(1.75rem, 1.5rem + 1.4vw, 2.6rem);
+  font-size: clamp(2.35rem, 1.8rem + 2.3vw, 3.9rem);
 }
 h3 {
-  font-size: clamp(1.25rem, 1.15rem + 0.5vw, 1.55rem);
+  font-size: clamp(1.4rem, 1.25rem + 0.6vw, 1.75rem);
+  line-height: 1.12;
 }
 h4 {
   font-size: 1.125rem;

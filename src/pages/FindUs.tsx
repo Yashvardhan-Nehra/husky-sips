@@ -56,7 +56,6 @@ export default function FindUs() {
     <>
       <section className="page-hero">
         <div className="container">
-          <span className="eyebrow">Find Us</span>
           <h1>Pop-ups and the journey so far</h1>
           <p className="lead">Two different things: where you can get HuskySips next, and where paid cans have already been fulfilled. A past pin never means current stock.</p>
           <div className="tabs" role="tablist" aria-label="Map view" style={{ marginTop: 20 }}>

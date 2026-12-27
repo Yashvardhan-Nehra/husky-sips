@@ -1,0 +1,19 @@
+const CUTOUTS = {
+  watermelon: { width: 398, height: 420 },
+  kiwi: { width: 370, height: 420 },
+  pineapple: { width: 343, height: 420 },
+  orange: { width: 471, height: 420 },
+  coconut: { width: 428, height: 420 },
+  mint: { width: 398, height: 420 },
+} as const;
+
+export type CutoutId = keyof typeof CUTOUTS;
+
+export function hasCutout(id: string): id is CutoutId {
+  return id in CUTOUTS;
+}
+
+/** Decorative fruit piece. Always sits next to a text name, so it carries no alt text. */
+export function Cutout({ id, className, eager = false }: { id: CutoutId; className?: string; eager?: boolean }) {
+  return <img className={className} src={`/assets/play/${id}.webp`} width={CUTOUTS[id].width} height={CUTOUTS[id].height} alt="" aria-hidden="true" loading={eager ? 'eager' : 'lazy'} decoding="async" />;
+}

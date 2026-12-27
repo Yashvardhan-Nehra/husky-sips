@@ -35,9 +35,10 @@
 .section--forest,
 .card--forest,
 .footer,
-.events-hero,
 .episode__player,
-.assembly__stage {
+.section--drink,
+.section--kiwi,
+.big-menu {
   --focus: var(--cream);
 }
 .section--leaf {
@@ -59,9 +60,7 @@
   display: inline-block;
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 0.8125rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 1.1rem;
   color: var(--sage-ink);
   margin-bottom: var(--space-3);
 }
@@ -138,10 +137,10 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-  min-height: var(--touch);
-  padding: 12px 22px;
-  border-radius: var(--radius-pill);
-  border: 2px solid var(--btn-bd);
+  min-height: 52px;
+  padding: 12px 24px;
+  border-radius: var(--wobble);
+  border: 3px solid var(--btn-bd);
   background: var(--btn-bg);
   color: var(--btn-fg);
   font-family: var(--font-display);
@@ -151,25 +150,21 @@
   line-height: 1.1;
   text-decoration: none;
   cursor: pointer;
-  box-shadow: var(--shadow-sm);
-  transition: transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out), background var(--dur), color var(--dur);
+  transition: transform var(--dur) var(--ease-out), background var(--dur), color var(--dur);
   -webkit-tap-highlight-color: transparent;
 }
 .btn:hover {
-  transform: translateY(-1px);
-  box-shadow: var(--shadow);
+  transform: translateY(-3px) rotate(-1deg);
   color: var(--btn-fg);
 }
 .btn:active {
-  transform: translateY(0);
-  box-shadow: var(--shadow-sm);
+  transform: scale(0.96);
 }
 .btn:disabled,
 .btn[aria-disabled='true'] {
   opacity: 0.55;
   cursor: not-allowed;
   transform: none;
-  box-shadow: none;
 }
 .btn--primary {
   --btn-bg: var(--forest);
@@ -196,7 +191,6 @@
   --btn-bg: transparent;
   --btn-fg: var(--forest);
   --btn-bd: var(--forest);
-  box-shadow: none;
 }
 .btn--secondary:hover {
   --btn-bg: rgba(20, 43, 33, 0.06);
@@ -204,12 +198,10 @@
 .btn--ghost {
   --btn-bg: transparent;
   --btn-fg: var(--forest);
-  box-shadow: none;
   padding-inline: 14px;
 }
 .btn--ghost:hover {
   --btn-bg: rgba(20, 43, 33, 0.06);
-  box-shadow: none;
 }
 .btn--on-forest {
   --btn-bg: var(--cream);
@@ -222,14 +214,32 @@
   --btn-bg: transparent;
   --btn-fg: var(--cream);
   --btn-bd: var(--on-forest-soft);
-  box-shadow: none;
+}
+.btn--sun {
+  --btn-bg: var(--sun);
+  --btn-fg: var(--forest);
+}
+.btn--melon {
+  --btn-bg: var(--melon);
+  --btn-fg: var(--surface);
+}
+.btn--dashed {
+  --btn-bg: transparent;
+  --btn-fg: currentColor;
+  --btn-bd: currentColor;
+  color: inherit;
+  border-style: dashed;
+}
+.btn--dashed:hover {
+  color: inherit;
 }
 .btn--lg {
-  padding: 16px 28px;
-  font-size: 1.1rem;
+  min-height: 60px;
+  padding: 14px 30px;
+  font-size: 1.15rem;
 }
 .btn--sm {
-  min-height: 38px;
+  min-height: var(--touch);
   padding: 8px 16px;
   font-size: 0.95rem;
 }
@@ -333,16 +343,15 @@
 /* ---------- Cards ---------- */
 .card {
   background: var(--surface);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
-  border: 1px solid var(--line);
+  border-radius: var(--wobble);
+  border: 3px solid var(--forest);
   padding: var(--space-5);
 }
 .card--pad-lg {
   padding: var(--space-6);
 }
 .card--flat {
-  box-shadow: none;
+  border-style: dashed;
   background: var(--surface-2);
 }
 .card--forest {
@@ -398,7 +407,7 @@
   padding: var(--space-7) var(--space-5);
   border-radius: var(--radius-lg);
   background: var(--surface-2);
-  border: 1.5px dashed var(--line-strong);
+  border: 3px dashed var(--forest);
 }
 .empty-state h3 {
   margin: 0;
@@ -469,6 +478,7 @@
 }
 .form__row {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-5);
 }
 @media (min-width: 640px) {
@@ -478,6 +488,8 @@
 }
 .field {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: end;
   gap: 6px;
 }
 .field__label {
@@ -501,10 +513,10 @@
 .field__select,
 .field__textarea {
   width: 100%;
-  min-height: 48px;
-  padding: 12px 14px;
-  border-radius: var(--radius-sm);
-  border: 1.5px solid var(--line-strong);
+  min-height: 54px;
+  padding: 12px 18px;
+  border-radius: var(--wobble);
+  border: 2.5px solid var(--forest);
   background: var(--white);
   color: var(--ink);
   transition: border-color var(--dur), box-shadow var(--dur);
@@ -636,8 +648,8 @@ fieldset.fieldset > legend {
   display: grid;
   gap: 4px;
   padding: var(--space-4);
-  border: 1.5px solid var(--line-strong);
-  border-radius: var(--radius);
+  border: 2.5px solid var(--forest);
+  border-radius: var(--wobble);
   background: var(--white);
   cursor: pointer;
   min-height: var(--touch);
@@ -695,38 +707,37 @@ fieldset.fieldset > legend {
 }
 
 /* ---------- Header ---------- */
+/* Phone: only the logo and the menu button float over the page. Wide screens: a solid cream bar. */
 .header {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(247, 244, 233, 0.86);
-  backdrop-filter: saturate(140%) blur(12px);
-  -webkit-backdrop-filter: saturate(140%) blur(12px);
-  border-bottom: 1px solid var(--line);
+  pointer-events: none;
 }
 .header__inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
-  min-height: var(--header-h);
+  height: var(--header-h);
+}
+.header__inner > *,
+.big-menu {
+  pointer-events: auto;
 }
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
   text-decoration: none;
   color: var(--forest);
   min-height: var(--touch);
+  padding: 4px;
+  border-radius: var(--pebble);
+  background: var(--cream);
 }
 .brand img {
-  height: 56px;
+  height: 62px;
   width: auto;
-}
-@media (min-width: 768px) {
-  .brand img {
-    height: 64px;
-  }
 }
 .wordmark {
   font-family: var(--font-display);
@@ -739,94 +750,183 @@ fieldset.fieldset > legend {
   font-style: normal;
   color: var(--sage-ink);
 }
-.nav {
-  display: none;
-  gap: 4px;
-}
-.nav a {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--touch);
-  padding: 8px 14px;
-  border-radius: var(--radius-pill);
-  text-decoration: none;
-  font-family: var(--font-display);
-  font-weight: 600;
-  color: var(--forest);
-}
-.nav a:hover {
-  background: rgba(20, 43, 33, 0.06);
-}
-.nav a[aria-current='page'] {
-  background: var(--forest);
-  color: var(--cream);
-}
+.nav,
 .header__actions {
   display: none;
-  gap: var(--space-2);
 }
-.header__burger {
-  display: inline-grid;
+.header__burger,
+.big-menu__close {
+  display: grid;
   place-items: center;
-  width: var(--touch);
-  height: var(--touch);
-  border-radius: var(--radius-pill);
-  border: 1.5px solid var(--line-strong);
-  background: var(--white);
+  width: 54px;
+  height: 54px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--pebble);
+  background: var(--forest);
   cursor: pointer;
 }
 .header__burger svg {
-  width: 22px;
-  height: 22px;
-}
-.header__cta-mobile {
-  display: inline-flex;
+  width: 26px;
+  fill: none;
+  stroke: var(--cream);
+  stroke-width: 3.6;
+  stroke-linecap: round;
 }
 @media (min-width: 960px) {
+  .header {
+    background: var(--cream);
+    pointer-events: auto;
+  }
+  .brand img {
+    height: 78px;
+  }
   .nav {
     display: flex;
+    gap: 6px;
+  }
+  .nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch);
+    padding: 6px 14px;
+    border-radius: var(--wobble);
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--forest);
+  }
+  .nav a:hover {
+    background: var(--cream-deep);
+  }
+  .nav a[aria-current='page'] {
+    background: var(--sun);
   }
   .header__actions {
     display: flex;
   }
-  .header__burger,
-  .header__cta-mobile {
+  .header__burger {
     display: none;
   }
 }
-.drawer {
-  display: grid;
-  gap: var(--space-2);
-  padding: var(--space-4) 0 var(--space-5);
-  border-top: 1px solid var(--line);
+
+/* ---------- Full-screen menu (phone) ---------- */
+.big-menu {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  box-sizing: border-box;
+  padding: 96px 28px 40px;
+  background: var(--forest);
+  color: var(--cream);
+  overflow: hidden auto;
 }
-.drawer > a {
-  display: flex;
-  align-items: center;
-  min-height: 52px;
-  padding: 10px 14px;
-  border-radius: var(--radius);
-  text-decoration: none;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 1.1rem;
+.big-menu__close {
+  position: absolute;
+  top: 11px;
+  right: var(--gutter);
+  background: var(--sun);
   color: var(--forest);
 }
-.drawer > a[aria-current='page'] {
-  background: var(--cream-deep);
+.big-menu__close svg {
+  width: 26px;
+  height: 26px;
+  stroke-width: 3;
 }
-.drawer__actions {
+.big-menu nav {
   display: grid;
-  gap: var(--space-3);
-  padding-top: var(--space-3);
+  justify-items: start;
+  gap: 10px;
+  margin-bottom: var(--space-6);
+}
+.big-menu nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 56px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 2.5rem;
+  line-height: 1.1;
+  color: var(--cream);
+  text-decoration: none;
+  rotate: -2deg;
+}
+.big-menu nav a:nth-child(even) {
+  rotate: 1.2deg;
+}
+.big-menu nav a[aria-current='page'] {
+  color: var(--sun);
+}
+.big-menu__fruit {
+  position: absolute;
+  right: -34px;
+  bottom: -26px;
+  width: 190px;
+  rotate: -14deg;
+  pointer-events: none;
+}
+/* Browsers without scroll locking on modal dialogs still stop the page moving behind the menu. */
+html:has(.big-menu[open]) {
+  overflow: hidden;
+}
+
+/* ---------- Thumb bar (phone) ---------- */
+.thumb-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 45;
+  display: flex;
+  gap: 6px;
+  width: min(100% - 32px, 440px);
+  margin: 0 auto calc(14px + env(safe-area-inset-bottom));
+  padding: 7px;
+  box-sizing: border-box;
+  background: var(--surface);
+  border-radius: 36px 32px 38px 30px / 34px 38px 32px 36px;
+  box-shadow: 0 6px 24px rgba(20, 43, 33, 0.28);
+}
+.thumb-bar .btn {
+  flex: 1 1 0;
+  padding-inline: 10px;
+}
+.thumb-bar .btn--melon {
+  flex-grow: 2;
+}
+/* Out of the way while someone is typing, so it never covers a field above the keyboard. */
+body:has(input:not([type='checkbox'], [type='radio'], [type='file']):focus, textarea:focus, select:focus) .thumb-bar {
+  display: none;
+}
+@media (min-width: 960px) {
+  .thumb-bar {
+    display: none;
+  }
 }
 
 /* ---------- Footer ---------- */
 .footer {
   background: var(--forest);
   color: var(--cream);
-  padding-block: var(--space-8) var(--space-6);
-  margin-top: var(--space-9);
+  padding-block: var(--space-6) 120px;
+}
+.footer__shout {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.2rem, 1.7rem + 2.6vw, 3.9rem);
+  line-height: 1.04;
+  max-width: 11em;
+  margin-bottom: var(--space-7);
+  text-wrap: balance;
+}
+@media (min-width: 960px) {
+  .footer {
+    padding-bottom: var(--space-6);
+  }
 }
 .footer a {
   color: var(--cream);
@@ -846,9 +946,7 @@ fieldset.fieldset > legend {
 }
 .footer h4 {
   color: var(--sage);
-  font-size: 0.9rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 1.1rem;
   margin-bottom: var(--space-3);
 }
 .footer ul {
@@ -856,15 +954,14 @@ fieldset.fieldset > legend {
   padding: 0;
   margin: 0;
   display: grid;
-  gap: 8px;
 }
 .footer li a {
   display: inline-flex;
-  min-height: 32px;
+  min-height: var(--touch);
   align-items: center;
   text-decoration: none;
 }
-.footer p {
+.footer p:not(.footer__shout) {
   color: var(--on-forest-muted);
 }
 .footer__bottom {
@@ -1078,8 +1175,8 @@ fieldset.fieldset > legend {
 .dev-ribbon {
   position: fixed;
   right: 12px;
-  bottom: 12px;
-  z-index: 60;
+  bottom: 92px;
+  z-index: 44;
   font-size: 0.75rem;
   font-weight: 700;
   padding: 6px 10px;

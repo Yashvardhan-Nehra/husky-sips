@@ -15,7 +15,6 @@
     "assets:map": "node scripts/build-map.cjs raw-assets/map/india-soi.geojson src/data/india-map.ts"
   },
   "dependencies": {
-    "gsap": "3.15.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-router-dom": "7.18.8"
