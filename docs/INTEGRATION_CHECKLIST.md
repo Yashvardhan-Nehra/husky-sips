@@ -44,10 +44,10 @@ Work through these before `npm run build` is deployed publicly.
 - [ ] Verify the India map renders correctly for your audience; the boundary data follows Survey of India.
 
 ## Performance checks
-- [ ] Run Lighthouse on mobile: targets LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1. The hero image is preloaded and sized; GSAP loads lazily.
+- [ ] Run Lighthouse on mobile: targets LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1. The hero image is sized and loads with high priority.
 - [ ] Confirm the hero `<picture>` renditions exist (`npm run assets:images`) before deploying.
 
 ## Accessibility checks
 - [ ] Keyboard-only pass of header, forms, map pins (Enter/Space), builder, label tool.
 - [ ] Screen-reader pass: form errors announce; success/error status regions announce.
-- [ ] `prefers-reduced-motion` shows the static assembly with the skip link.
+- [ ] `prefers-reduced-motion` stops all movement and still shows every section.

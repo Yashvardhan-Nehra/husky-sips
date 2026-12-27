@@ -13,7 +13,6 @@ export default function Contact() {
     <>
       <section className="page-hero">
         <div className="container">
-          <span className="eyebrow">Say hello</span>
           <h1>Contact</h1>
           <p className="lead">For event enquiries use the Events & Bulk page — it asks the right questions. For everything else, reach us here.</p>
         </div>

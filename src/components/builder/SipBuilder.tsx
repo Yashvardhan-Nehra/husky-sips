@@ -149,11 +149,11 @@ export function SipBuilder({ initial }: { initial?: SipSelection | null }) {
             <dt>Quantity</dt>
             <dd>
               <div className="cluster">
-                <Button variant="ghost" size="sm" aria-label="Decrease quantity" onClick={() => setQty((q) => Math.max(QTY_MIN, q - 1))} disabled={!enabled}>
+                <Button variant="secondary" size="sm" aria-label="Decrease quantity" onClick={() => setQty((q) => Math.max(QTY_MIN, q - 1))} disabled={!enabled}>
                   −
                 </Button>
                 <span aria-live="polite">{qty}</span>
-                <Button variant="ghost" size="sm" aria-label="Increase quantity" onClick={() => setQty((q) => Math.min(QTY_MAX, q + 1))} disabled={!enabled}>
+                <Button variant="secondary" size="sm" aria-label="Increase quantity" onClick={() => setQty((q) => Math.min(QTY_MAX, q + 1))} disabled={!enabled}>
                   +
                 </Button>
               </div>

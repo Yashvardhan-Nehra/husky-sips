@@ -1,6 +1,6 @@
 # Asset manifest
 
-## 1. Assembly-stage layers (scroll animation)
+## 1. Drink drawing layers
 
 Stage viewBox: **420 × 560** units. Export rasters at 2× (840 × 1120 canvas) with transparent backgrounds.
 Each layer currently renders from a built-in vector illustration. To replace one, drop the file in
@@ -22,11 +22,8 @@ Each layer currently renders from a built-in vector illustration. To replace one
 | `container-front` | Front highlights, reflection, condensation | 180 × 330 | PNG alpha | vector fallback in use |
 | `lid` | Separate metal lid, seated pose | 190 × 50 | PNG alpha | vector fallback in use |
 | `poster` | Finished-product poster (static / reduced motion) | 1080 × 1440 | WebP/JPG | **illustrative render in use — needs real photo** |
-| `static-steps` | Reduced-motion step list | — | rendered by `StaticAssembly` | done |
 
-Only the fruit in the selected signature recipe is animated. Timing (percent of section scroll):
-0–15 container floats in · 15–35 pour · 35–65 fruit, one at a time · 65–78 extra (or "future feature" copy) ·
-78–90 lid · 90–100 hero pose. Reverses naturally on scroll-up. `prefers-reduced-motion` shows the static version.
+This drawing is used by the "choose your base" preview on the Menu page.
 
 ## 2. Reference artwork (supplied, illustrative)
 
@@ -36,10 +33,10 @@ product photos, hygiene evidence, customer reactions or facilities.
 
 | File | Used on |
 | --- | --- |
-| `pedestal` | Home hero, menu card, poster (until a real photo exists) |
+| `play/can`, `play/can-tilt` and the fruit cut-outs | Home hero, drink band, events; see `public/assets/play/README.md` |
+| `pedestal` | Link preview when the site is shared |
 | `impossible-angle` | Story hero |
-| `kiwi-citrus-splash` | Events hero |
-| `levitating`, `golden-splash`, `sage-splash`, `watermelon-splash` | available, currently unused |
+| `kiwi-citrus-splash`, `levitating`, `golden-splash`, `sage-splash`, `watermelon-splash` | available, currently unused |
 
 Not used on purpose: "pops out over an Indian street" and "anamorphic billboard" (imply advertising deployments that have not happened).
 

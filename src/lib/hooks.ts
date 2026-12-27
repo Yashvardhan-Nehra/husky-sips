@@ -19,10 +19,6 @@ export function useReducedMotion(): boolean {
   return useMediaQuery('(prefers-reduced-motion: reduce)');
 }
 
-export function useIsMobile(): boolean {
-  return useMediaQuery('(max-width: 767px)');
-}
-
 const BASE_TITLE = 'HuskySips';
 
 export function usePageMeta(title: string, description?: string): void {
@@ -68,6 +64,26 @@ export function useScrollManager(): void {
     if (last.current.split('#')[0] !== pathname) window.scrollTo({ top: 0 });
     last.current = key;
   }, [pathname, hash]);
+}
+
+/** True once the element has scrolled into view. Starts true when motion is reduced, so nothing waits on an animation. */
+export function useSeen<T extends Element>(threshold: number) {
+  const reduced = useReducedMotion();
+  const ref = useRef<T>(null);
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || seen || reduced) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) setSeen(true);
+      },
+      { threshold },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [seen, reduced, threshold]);
+  return { ref, seen: seen || reduced };
 }
 
 /** Tracks whether a form has been on screen long enough to be filled by a human. */

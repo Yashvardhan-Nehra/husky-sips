@@ -5,6 +5,7 @@ import { router } from './App';
 import './styles/tokens.css';
 import './styles/components.css';
 import './styles/pages.css';
+import './styles/play.css';
 
 const rootEl = document.getElementById('root');
 if (!rootEl) throw new Error('Root element missing');

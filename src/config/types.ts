@@ -74,6 +74,14 @@ export interface ClaimControl {
   approvedBy: string | null;
 }
 
+/** Transparent artwork of the can, for the layouts where it stands free of a background. */
+export interface Cutout {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+}
+
 export interface Recipe {
   id: string;
   name: string;
@@ -86,6 +94,8 @@ export interface Recipe {
   /** Actual product photograph. null until one exists; a labelled illustration is used meanwhile. */
   photo: ImageAsset | null;
   illustration: ImageAsset | null;
+  /** Optional transparent can. Without one the photo or illustration is shown instead. */
+  cutout?: Cutout;
   /** Declared allergens (free text, approved wording). */
   allergens: string[] | null;
   /** Approved storage and consumption instructions. */

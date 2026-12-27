@@ -18,6 +18,7 @@ export function Footer() {
   return (
     <footer className="footer">
       <div className="container">
+        <p className="footer__shout">Made in India, one can at a time.</p>
         <div className="footer__grid">
           <div>
             <span className="wordmark" aria-hidden="true">
@@ -92,7 +93,6 @@ export function Footer() {
             © {year} {registration.legalName ?? 'HuskySips'}
             {registration.fssaiNumber ? ` · FSSAI ${registration.fssaiNumber}` : ''}
           </span>
-          <span>Made in India, one can at a time.</span>
         </div>
       </div>
     </footer>

@@ -1,8 +1,9 @@
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { getPrimaryCta, SECONDARY_CTA } from '@/config/selectors';
 import { ButtonLink } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
+import { Cutout } from '@/components/play/Cutout';
 import { BrandLogo } from './BrandLogo';
 
 export const MAIN_ROUTES = [
@@ -14,71 +15,50 @@ export const MAIN_ROUTES = [
 ];
 
 export function Header() {
-  const [open, setOpen] = useState(false);
-  const drawerId = useId();
+  // A native modal dialog keeps focus inside the open menu, closes on Escape and returns focus after.
+  const menu = useRef<HTMLDialogElement>(null);
   const location = useLocation();
   const primary = getPrimaryCta();
+  const close = () => menu.current?.close();
 
-  useEffect(() => {
-    setOpen(false);
-  }, [location.pathname, location.hash]);
-
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false);
-    };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, [open]);
+  useEffect(close, [location]);
 
   return (
     <header className="header">
-      <div className="container">
-        <div className="header__inner">
-          <BrandLogo />
-          <nav className="nav" aria-label="Main">
-            {MAIN_ROUTES.map((r) => (
-              <NavLink key={r.to} to={r.to} end={r.end}>
-                {r.label}
-              </NavLink>
-            ))}
-          </nav>
-          <div className="header__actions">
-            <ButtonLink to={SECONDARY_CTA.to} variant="secondary">
-              {SECONDARY_CTA.label}
-            </ButtonLink>
-            <ButtonLink to={primary.to} variant="primary" icon="arrow">
-              {primary.label}
-            </ButtonLink>
-          </div>
-          <div className="cluster header__cta-mobile">
-            <ButtonLink to={primary.to} variant="primary" size="sm">
-              {primary.label}
-            </ButtonLink>
-            <button type="button" className="header__burger" aria-expanded={open} aria-controls={drawerId} aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen((o) => !o)}>
-              <Icon name={open ? 'close' : 'menu'} />
-            </button>
-          </div>
+      <div className="container header__inner">
+        <BrandLogo />
+        <nav className="nav" aria-label="Main">
+          {MAIN_ROUTES.map((r) => (
+            <NavLink key={r.to} to={r.to} end={r.end}>
+              {r.label}
+            </NavLink>
+          ))}
+        </nav>
+        <div className="header__actions">
+          <ButtonLink to={primary.to}>{primary.label}</ButtonLink>
         </div>
-        {open && (
-          <nav className="drawer" id={drawerId} aria-label="Main (mobile)">
-            {MAIN_ROUTES.map((r) => (
-              <NavLink key={r.to} to={r.to} end={r.end}>
-                {r.label}
-              </NavLink>
-            ))}
-            <div className="drawer__actions">
-              <ButtonLink to={primary.to} variant="primary" block icon="arrow">
-                {primary.label}
-              </ButtonLink>
-              <ButtonLink to={SECONDARY_CTA.to} variant="secondary" block>
-                {SECONDARY_CTA.label}
-              </ButtonLink>
-            </div>
-          </nav>
-        )}
+        <button type="button" className="header__burger" aria-haspopup="dialog" aria-label="Open menu" onClick={() => menu.current?.showModal()}>
+          <svg aria-hidden="true" viewBox="0 0 26 22">
+            <path d="M3 5C9 2 16 7 23 4M3 16C10 19 17 13 23 17" />
+          </svg>
+        </button>
       </div>
+      <dialog className="big-menu" ref={menu} aria-label="Menu">
+        <button type="button" className="big-menu__close" aria-label="Close menu" onClick={close}>
+          <Icon name="close" />
+        </button>
+        <nav aria-label="Main (mobile)">
+          {MAIN_ROUTES.map((r) => (
+            <NavLink key={r.to} to={r.to} end={r.end} onClick={close}>
+              {r.label}
+            </NavLink>
+          ))}
+        </nav>
+        <ButtonLink to={SECONDARY_CTA.to} variant="sun" size="lg">
+          {SECONDARY_CTA.label}
+        </ButtonLink>
+        <Cutout id="watermelon" className="big-menu__fruit" />
+      </dialog>
     </header>
   );
 }

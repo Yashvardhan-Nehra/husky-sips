@@ -25,7 +25,6 @@ export default function IngredientsCare() {
     <>
       <section className="page-hero">
         <div className="container">
-          <span className="eyebrow">Trust</span>
           <h1>Ingredients & Care</h1>
           <p className="lead">Verified information only. Anything not yet confirmed is marked as such rather than guessed.</p>
         </div>
