@@ -991,12 +991,6 @@ body:has(input:not([type='checkbox'], [type='radio'], [type='file']):focus, text
   height: 100%;
   object-fit: cover;
 }
-.picture__caption {
-  position: absolute;
-  left: 12px;
-  bottom: 12px;
-  z-index: 1;
-}
 
 /* ---------- Review banner ---------- */
 .review-banner {

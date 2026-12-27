@@ -1,17 +1,15 @@
 import type { ImageAsset } from '@/config/types';
-import { IllustrativeBadge } from './Badge';
 
 interface Props {
   image: ImageAsset;
   sizes?: string;
   priority?: boolean;
   className?: string;
-  showLabel?: boolean;
   radius?: boolean;
 }
 
 /** Responsive <picture> from the generated renditions; reserves space to avoid layout shift. */
-export function Picture({ image, sizes = '(max-width: 767px) 100vw, 50vw', priority = false, className, showLabel = true, radius = true }: Props) {
+export function Picture({ image, sizes = '(max-width: 767px) 100vw, 50vw', priority = false, className, radius = true }: Props) {
   const widest = Math.max(...image.widths);
   const srcSet = (ext: string) => image.widths.map((w) => `/assets/reference/${image.name}-${w}.${ext} ${w}w`).join(', ');
   const [aw, ah] = image.aspect.split('/').map(Number);
@@ -32,11 +30,6 @@ export function Picture({ image, sizes = '(max-width: 767px) 100vw, 50vw', prior
           fetchPriority={priority ? 'high' : 'auto'}
         />
       </picture>
-      {showLabel && image.illustrative && (
-        <figcaption className="picture__caption">
-          <IllustrativeBadge />
-        </figcaption>
-      )}
     </figure>
   );
 }

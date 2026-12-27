@@ -6,8 +6,8 @@ describe('saved sip encoding', () => {
     const sel = { baseId: 'signature-base', fruitIds: ['watermelon', 'kiwi'], extraId: null };
     expect(decodeSip(encodeSip(sel))).toEqual(sel);
   });
-  it('drops unknown fruit ids and caps at the portion limit', () => {
-    expect(decodeSip('signature-base.watermelon+dragonfruit+kiwi+orange.-')).toEqual({ baseId: 'signature-base', fruitIds: ['watermelon', 'kiwi'], extraId: null });
+  it('keeps any number of known fruits, dropping unknown and repeated ones', () => {
+    expect(decodeSip('signature-base.watermelon+dragonfruit+kiwi+orange+kiwi+black-grapes.-')).toEqual({ baseId: 'signature-base', fruitIds: ['watermelon', 'kiwi', 'orange', 'black-grapes'], extraId: null });
   });
   it('rejects unknown bases and malformed codes', () => {
     expect(decodeSip('nope.watermelon.-')).toBeNull();

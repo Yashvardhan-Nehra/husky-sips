@@ -6,8 +6,6 @@ import { decodeSip } from '@/lib/savedSip';
 import { usePageMeta } from '@/lib/hooks';
 import { track, EVENTS } from '@/lib/analytics';
 import { Section } from '@/components/ui/Section';
-import { Badge } from '@/components/ui/Badge';
-import { Notice } from '@/components/ui/Notice';
 import { DrinkPending, SignatureDrink } from '@/components/product/SignatureDrink';
 import { PendingCan } from '@/components/play/Can';
 import { Scribble } from '@/components/play/Doodles';
@@ -33,12 +31,16 @@ export default function Menu() {
     <>
       <section className="page-hero page-hero--plain">
         <div className="container">
-          <h1>One drink, made properly.</h1>
-          <p className="lead">We launch with one signature Fruit Refresher so we can get it right before adding more.</p>
+          <h1>Real fruit, in a can.</h1>
+          <p className="lead">Try our signature Fruit Refresher, or mix your own from the fruit below.</p>
         </div>
       </section>
 
       {recipes.length === 0 ? <DrinkPending /> : recipes.map((r) => <SignatureDrink key={r.id} recipe={r} />)}
+
+      <Section id="builder" tone="leaf" title="Mix your own." intro="Pick the fruit, watch the can fill up, then get in touch to order it." tabIndex={-1}>
+        <SipBuilder initial={sharedSip} />
+      </Section>
 
       <section className="section next-up" aria-labelledby="next-title">
         <div className="container">
@@ -63,31 +65,8 @@ export default function Menu() {
               </li>
             ))}
           </ul>
-          <Notice variant="neutral">
-            <p>Drinks are prepared in advance and kept chilled, not mixed to order. Taste descriptions are ours; product photographs replace illustrations as soon as the first batch is shot.</p>
-          </Notice>
         </div>
       </section>
-
-      <Section
-        id="builder"
-        tone="leaf"
-        eyebrow={siteConfig.flags.customization ? 'Build your own' : 'Preview the experience'}
-        title={siteConfig.flags.customization ? 'Build your own HuskySips.' : 'Where this is going: choose your base, choose your fruits.'}
-        intro={
-          <>
-            {siteConfig.flags.customization ? 'Fixed portions, your combination.' : 'A preview of the full HuskySips experience. The launch menu above is what you can buy today.'}{' '}
-            {sharedSip && (
-              <Badge variant="citrus" title="Loaded from a shared link">
-                Saved Sip loaded
-              </Badge>
-            )}
-          </>
-        }
-        tabIndex={-1}
-      >
-        <SipBuilder initial={sharedSip} />
-      </Section>
     </>
   );
 }

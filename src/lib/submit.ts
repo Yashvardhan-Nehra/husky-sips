@@ -7,8 +7,6 @@
 export type FormKind =
   | 'event-enquiry'
   | 'community-request'
-  | 'launch-updates'
-  | 'future-range-interest'
   | 'reservation-request';
 
 export type SubmitResult =

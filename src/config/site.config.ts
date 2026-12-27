@@ -8,7 +8,8 @@ import type { SiteConfig } from './types';
  *  • Anything `null` or `[]` is UNKNOWN and renders an honest empty state.
  *  • `status: 'draft'` items are visible only in development (or staging with
  *    VITE_PREVIEW_DRAFTS=true) and always carry a "Draft" badge.
- *  • Before launch, work through docs/LAUNCH_INFO_REQUIRED.md.
+ *  • Photos, episodes, fruit availability, price and contact details can also be changed at /admin.
+ *    What is saved there replaces the values below on the live site.
  *
  *  Draft placeholders below are marked "DRAFT —" and must be replaced with approved facts.
  */
@@ -32,7 +33,6 @@ export const siteConfig: SiteConfig = {
 
   flags: {
     preorders: false,
-    customization: false, // builder shows as "Preview the experience" and takes no orders
     bulkBookings: true, // enquiry-only; nothing is booked automatically
     vending: false, // future ambition only — never shown as deployed
     previewDrafts: 'dev',
@@ -47,35 +47,38 @@ export const siteConfig: SiteConfig = {
         tasteNote: 'Light, clean and gently fruity, with just enough body to carry the fruit.',
         // DRAFT — full approved ingredient list (no proportions) goes here.
         ingredients: [],
-        liquidColor: { top: '#f6d98a', bottom: '#eeb06a' },
         status: 'draft',
       },
     ],
     fruits: [
-      { id: 'watermelon', name: 'Watermelon', cut: 'cube', portionLabel: 'Watermelon cubes', available: true, status: 'draft' },
-      { id: 'kiwi', name: 'Kiwi', cut: 'slice', portionLabel: 'Kiwi slices', available: true, status: 'draft' },
-      { id: 'pineapple', name: 'Pineapple', cut: 'wedge', portionLabel: 'Pineapple wedges', available: false, status: 'draft' },
-      { id: 'orange', name: 'Orange', cut: 'segment', portionLabel: 'Orange segments', available: false, status: 'draft' },
-      { id: 'coconut', name: 'Tender coconut', cut: 'chunk', portionLabel: 'Tender coconut pieces', available: false, status: 'draft' },
+      { id: 'watermelon', name: 'Watermelon', portionLabel: 'Watermelon cubes', available: true, status: 'approved' },
+      { id: 'kiwi', name: 'Kiwi', portionLabel: 'Kiwi slices', available: true, status: 'approved' },
+      { id: 'strawberry', name: 'Strawberry', portionLabel: 'Strawberry pieces', available: true, status: 'approved' },
+      { id: 'pineapple', name: 'Pineapple', portionLabel: 'Pineapple wedges', available: true, status: 'approved' },
+      { id: 'orange', name: 'Orange', portionLabel: 'Orange segments', available: true, status: 'approved' },
+      { id: 'red-apple', name: 'Red apple', portionLabel: 'Red apple pieces', available: true, status: 'approved' },
+      { id: 'green-apple', name: 'Green apple', portionLabel: 'Green apple pieces', available: true, status: 'approved' },
+      { id: 'green-grapes', name: 'Green grapes', portionLabel: 'Green grapes', available: true, status: 'approved' },
+      { id: 'black-grapes', name: 'Black grapes', portionLabel: 'Black grapes', available: true, status: 'approved' },
+      { id: 'coconut', name: 'Tender coconut', portionLabel: 'Tender coconut pieces', available: false, status: 'draft' },
     ],
     extras: [
       { id: 'mint', name: 'Fresh mint', kind: 'herb', available: false, status: 'draft' },
       { id: 'chia', name: 'Chia seeds', kind: 'seed', available: false, status: 'draft' },
     ],
-    portions: { maxFruits: 2, maxExtras: 1 },
+    portions: { maxFruits: null, maxExtras: 1 },
   },
 
   recipes: [
     {
       id: 'watermelon-kiwi',
-      // DRAFT — the first signature combination; rename/replace after tasting approval.
       name: 'Watermelon Kiwi Refresher',
       baseId: 'signature-base',
       fruitIds: ['watermelon', 'kiwi'],
       extraId: null,
       taste: 'Crisp and fruity: juicy watermelon up front, a soft tang of kiwi behind it.',
       tasteTags: ['crisp', 'fruity'],
-      photo: null, // actual product photograph required before launch
+      photo: null, // add the real product photograph in /admin
       illustration: {
         name: 'pedestal',
         alt: 'Illustration of a clear HuskySips can filled with watermelon and kiwi pieces on a dark green stone pedestal',
@@ -86,7 +89,7 @@ export const siteConfig: SiteConfig = {
       cutout: { src: '/assets/play/can.webp', width: 423, height: 873, alt: 'Illustration of a clear HuskySips can filled with watermelon and kiwi pieces' },
       allergens: null,
       storage: null,
-      status: 'draft',
+      status: 'approved',
     },
   ],
 
@@ -96,7 +99,7 @@ export const siteConfig: SiteConfig = {
   pack: {
     sizeLabel: null, // e.g. "330 ml can" — confirm the final format
     priceInr: null, // never invent; set once confirmed
-    availability: 'coming-soon',
+    availability: 'pop-up',
     note: null,
   },
 
@@ -149,16 +152,6 @@ export const siteConfig: SiteConfig = {
     registeredAddress: null,
   },
 
-  care: {
-    preparation: null,
-    storage: null,
-    consumeWithin: null,
-    allergens: null,
-    batchIdentification: null,
-    photos: [],
-    lastReviewed: null,
-  },
-
   eventOrders: {
     capacityNote: null,
     serviceAreas: [],
@@ -182,6 +175,7 @@ export const siteConfig: SiteConfig = {
         aspect: '9/16',
         illustrative: false,
       },
+      instagramUrl: null, // paste the reel link in /admin, then tick "Show on the site"
       captionsBurnedIn: true,
       transcript: null, // filled from src/content/story.ts
       durationSec: null,
@@ -200,12 +194,16 @@ export const siteConfig: SiteConfig = {
         aspect: '9/16',
         illustrative: false,
       },
+      instagramUrl: null, // paste the reel link in /admin, then tick "Show on the site"
       captionsBurnedIn: true,
       transcript: null,
       durationSec: 79,
       status: 'draft',
     },
   ],
+
+  storyPhoto: null,
+  gallery: [],
 
   futureRanges: [
     { id: 'morning-rituals', name: 'Morning Rituals', blurb: 'Gentle, bright starts to the day.', status: 'in-development' },

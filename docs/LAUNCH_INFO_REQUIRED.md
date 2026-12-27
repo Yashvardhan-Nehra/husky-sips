@@ -1,16 +1,16 @@
-# Information still required before public launch
+# Information still required
 
 Everything below is currently `null`, empty, or marked `draft` in `src/config/site.config.ts` (unless noted). The site shows honest empty states until each is filled.
 
 ## Product
 1. **Approved base name** and **full ingredient list** (no proportions) — `catalog.bases[0]`, set `status: 'approved'`.
-2. **Signature recipe(s)** — confirm name, fruits, taste description; set `status: 'approved'`. The draft "Watermelon Kiwi Refresher" is a placeholder.
-3. **Pack size** (e.g. "330 ml can") — `pack.sizeLabel`.
-4. **Price** — `pack.priceInr`.
+2. **Signature recipe(s)** — confirm the name and taste description of the Watermelon Kiwi Refresher, which is live.
+3. **Pack size** (e.g. "330 ml can") — `/admin`.
+4. **Price** — `/admin`.
 5. **Availability** — `pack.availability` (`pop-up` once selling).
-6. **Actual product photographs** — `recipes[].photo` (replaces the illustrative render in the hero, menu and poster).
+6. **Actual product photographs** — `/admin` (replaces the illustration in the drink band).
 7. **Allergen statement** per recipe — `recipes[].allergens`.
-8. **Storage & consumption instructions** — `recipes[].storage` and `care.*` (preparation, storage, consume-within, batch identification). Do not state shelf life before testing.
+8. **Storage & consumption instructions** — `recipes[].storage`. Do not state shelf life before testing.
 9. **Claims** — enable `no-added-sugar` / `no-added-preservatives` only after formulation review, with `approvedOn` and `approvedBy`.
 
 ## Pop-ups & sales
@@ -20,7 +20,7 @@ Everything below is currently `null`, empty, or marked `draft` in `src/config/si
 13. **Home base city** (public city only) — `homeBase`.
 
 ## Business
-14. **Contact details** — email, WhatsApp, phone, Instagram, YouTube — `contact.*`.
+14. **Contact details** — email, WhatsApp, phone, Instagram in `/admin`; YouTube in `contact.youtube`. "Contact us" is the main button, so this comes first.
 15. **Legal name, registered address, FSSAI number** (once issued) — `registration.*`.
 16. **Event capacity, service areas, chilled-delivery / staffed-counter availability** — `eventOrders.*`. Minimum order and deposit stay unset until decided.
 17. **Policies**: confirm placeholders in Privacy, Terms, Pickup/Delivery/Cancellation; set `reviewed: true`.
@@ -28,8 +28,8 @@ Everything below is currently `null`, empty, or marked `draft` in `src/config/si
 ## Brand assets
 18. **Puppy logo file** (unchanged) and **mascot cut-out** — `public/assets/brand/`, then `brand.logo` / `brand.mascot`.
 19. **Favicon and OG image** derived from the approved logo and a real photo.
-20. **Approved episode cuts** — confirm which Episode 1 and Episode 2 files are final; set `episodes[].status = 'approved'`; host on a CDN.
-21. **Real preparation photographs** for the Ingredients & Care page — `care.photos`.
+20. **Episode links** — paste each Instagram link in `/admin`.
+21. **Real fruit photographs** — strawberry, apples and grapes are computer-drawn; replace them in `/admin`.
 
 ## Technical
 22. **Form backend endpoint** — `VITE_FORMS_ENDPOINT`.

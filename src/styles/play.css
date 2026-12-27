@@ -118,11 +118,6 @@ main:has(> :is(.section--forest, .section--leaf, .section--sun, .section--kiwi, 
   stroke-linejoin: round;
   pointer-events: none;
 }
-.art-note {
-  font-size: 0.85rem;
-  font-weight: 700;
-  margin: 0;
-}
 .nowrap {
   white-space: nowrap;
 }
@@ -150,35 +145,64 @@ main:has(> :is(.section--forest, .section--leaf, .section--sun, .section--kiwi, 
   height: auto;
   overflow: visible;
 }
-.pending-can,
-.name-can {
+.pending-can {
   position: relative;
+  width: 100%;
   aspect-ratio: 423 / 873;
 }
-.pending-can {
-  width: 100%;
-}
 .name-can {
-  width: clamp(200px, 22vw, 280px);
-  rotate: 4deg;
+  position: relative;
+  width: clamp(230px, 26vw, 320px);
+  aspect-ratio: 459 / 918;
+  rotate: 3deg;
   container-type: inline-size;
 }
 .name-can > img {
   width: 100%;
+  filter: drop-shadow(0 18px 22px rgba(20, 43, 33, 0.22));
+}
+/* Printed straight on the can: a thin light edge keeps logo and name readable over any fruit. */
+.name-can__print {
+  position: absolute;
+  inset: 24% 13% auto;
+  display: grid;
+  justify-items: center;
+  gap: 3cqi;
+  text-align: center;
+}
+.name-can__print img {
+  filter: drop-shadow(0 0 0.5cqi var(--surface)) drop-shadow(0 0 0.5cqi var(--surface)) drop-shadow(0 1cqi 1.4cqi rgba(20, 43, 33, 0.35));
+}
+.name-can__logo {
+  width: 82%;
+}
+.name-can__own {
+  max-width: 62%;
+  max-height: 26cqi;
+  object-fit: contain;
+}
+.name-can__print--two {
+  top: 21%;
+}
+.name-can__print--two .name-can__logo {
+  width: 66%;
+}
+.name-can__print span {
+  max-width: 100%;
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.12;
+  color: #5b2310; /* the brown of the logo lettering */
+  overflow-wrap: anywhere;
+  paint-order: stroke;
+  -webkit-text-stroke: 2.2cqi var(--surface);
+  filter: drop-shadow(0 0.8cqi 1cqi rgba(20, 43, 33, 0.3));
 }
 .can-label {
   position: absolute;
   left: 9%;
   right: 9%;
-  top: 36%;
-  min-height: 43%;
   box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4cqi;
-  padding: 5cqi 4cqi;
   text-align: center;
   background: var(--surface);
   color: var(--forest);
@@ -186,16 +210,10 @@ main:has(> :is(.section--forest, .section--leaf, .section--sun, .section--kiwi, 
   border-radius: 26px 22px 28px 20px;
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 9.8cqi;
   line-height: 1.1;
-  overflow-wrap: anywhere;
-}
-.can-label img {
-  width: 38%;
 }
 .can-label--small {
   top: 40%;
-  min-height: 0;
   padding: 14px 8px;
   font-size: 1.05rem;
 }
@@ -287,6 +305,22 @@ main:has(> :is(.section--forest, .section--leaf, .section--sun, .section--kiwi, 
   width: 28%;
   z-index: 3;
 }
+.play-hero__fruit--4 {
+  left: -3%;
+  top: 46%;
+  width: 19%;
+}
+.play-hero__fruit--5 {
+  right: -3%;
+  top: 40%;
+  width: 21%;
+}
+.is-burst .play-hero__fruit--4 {
+  transform: translateX(-26px) rotate(-50deg) scale(1.18);
+}
+.is-burst .play-hero__fruit--5 {
+  transform: translateX(26px) rotate(50deg) scale(1.18);
+}
 .is-burst .play-hero__fruit--0 {
   transform: translate(-22px, -14px) rotate(-40deg) scale(1.18);
 }
@@ -311,9 +345,6 @@ main:has(> :is(.section--forest, .section--leaf, .section--sun, .section--kiwi, 
   font-size: 1.2rem;
   line-height: 1.4;
   text-wrap: balance;
-}
-.play-hero__copy .art-note {
-  color: var(--neutral-ink);
 }
 .play-hero__next {
   margin: 14px 0 0;
@@ -447,9 +478,12 @@ main:has(> :is(.section--forest, .section--leaf, .section--sun, .section--kiwi, 
   font-weight: 600;
   font-size: clamp(1.35rem, 1.1rem + 1vw, 2rem);
 }
+.ticker__words {
+  color: var(--sun);
+}
 .ticker img {
-  width: 1.5em;
-  height: 1.5em;
+  width: 1.7em;
+  height: 1.7em;
   max-width: none;
   object-fit: contain;
 }
@@ -470,8 +504,7 @@ main:has(> :is(.section--forest, .section--leaf, .section--sun, .section--kiwi, 
 }
 .drop__step {
   display: block;
-  order: 2;
-  min-height: 108px;
+  min-height: 112px;
   text-align: center;
 }
 .drop__step h3 {
@@ -483,11 +516,9 @@ main:has(> :is(.section--forest, .section--leaf, .section--sun, .section--kiwi, 
 }
 .drop__can {
   position: relative;
-  order: 1;
-  width: 176px;
+  width: 156px;
 }
 .drop__picks {
-  order: 3;
   width: 100%;
 }
 .drop__inside {
@@ -512,6 +543,9 @@ main:has(> :is(.section--forest, .section--leaf, .section--sun, .section--kiwi, 
 }
 .drop__piece {
   position: absolute;
+}
+.fruit-photo {
+  border-radius: 26%;
 }
 .drop__piece img {
   width: 100%;
@@ -539,91 +573,59 @@ main:has(> :is(.section--forest, .section--leaf, .section--sun, .section--kiwi, 
   top: 8%;
   width: 70%;
 }
-.drop__buttons {
+.drop__picks {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  gap: var(--space-4);
+  max-width: 460px;
+}
+.fruit-picks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(max(92px, 30%), 1fr)); /* three across, two on the narrowest phones */
+  gap: 10px;
 }
 .fruit-pick {
-  --on: #f3b9b3;
+  position: relative;
   display: grid;
   justify-items: center;
+  align-content: center;
   gap: 4px;
-  padding: 14px 8px;
+  min-width: 0;
+  padding: 10px 4px;
   border: 3px solid var(--forest);
   border-radius: var(--wobble);
   background: var(--surface);
   color: var(--forest);
   cursor: pointer;
 }
-.fruit-pick--1 {
-  --on: #cfe3a8;
-}
 .fruit-pick[aria-pressed='true'] {
-  background: var(--on);
+  background: color-mix(in srgb, var(--on) 38%, #fff);
 }
-.fruit-pick img {
-  width: 64px;
-  height: 64px;
+.fruit-pick > img {
+  width: 54px;
+  height: 54px;
   object-fit: contain;
-}
-.fruit-pick strong,
-.fruit-pick small {
-  display: block;
 }
 .fruit-pick strong {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 1.2rem;
-  line-height: 1.2;
-}
-.fruit-pick small {
   font-size: 0.92rem;
-  font-weight: 700;
+  line-height: 1.15;
 }
-.drop__later {
-  margin-top: var(--space-5);
-  text-align: center;
-}
-.drop__later p {
-  margin: 0 auto 12px;
-  font-weight: 800;
-}
-.drop__later ul {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 14px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.drop__later li {
-  display: grid;
-  justify-items: center;
-  align-content: start;
-  gap: 6px;
-  width: 92px;
-  font-size: 0.92rem;
-  line-height: 1.25;
-  font-weight: 700;
-  color: var(--muted);
-}
-.drop__later li span {
+.fruit-pick__tick {
+  position: absolute;
+  right: 6px;
+  top: 6px;
   display: grid;
   place-items: center;
-  width: 76px;
-  height: 76px;
-  box-sizing: border-box;
-  border: 2.5px dashed var(--sage-ink);
-  border-radius: var(--pebble);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--forest);
+  color: var(--cream);
+  opacity: 0;
 }
-.drop__later img {
-  width: 44px;
-  height: 44px;
-  object-fit: contain;
-  filter: grayscale(1);
-  opacity: 0.45;
+.fruit-pick[aria-pressed='true'] .fruit-pick__tick {
+  opacity: 1;
 }
 @media (min-width: 900px) {
   .drop__grid {
@@ -645,7 +647,6 @@ main:has(> :is(.section--forest, .section--leaf, .section--sun, .section--kiwi, 
     margin: 0;
   }
   .drop__can {
-    order: 0;
     width: 250px;
   }
   .drop__arrow {
@@ -657,29 +658,15 @@ main:has(> :is(.section--forest, .section--leaf, .section--sun, .section--kiwi, 
     top: 26%;
     width: 156%;
   }
-  .drop__buttons {
-    grid-template-columns: 1fr;
-  }
   .fruit-pick {
-    grid-template-columns: 72px 1fr;
-    justify-items: start;
-    align-items: center;
-    gap: 16px;
-    padding: 12px 22px;
-    text-align: left;
+    padding: 14px 6px;
   }
-  .fruit-pick img {
-    width: 72px;
-    height: 72px;
+  .fruit-pick strong {
+    font-size: 1.02rem;
   }
-  .drop__later {
-    text-align: left;
-  }
-  .drop__later p {
-    margin-left: 0;
-  }
-  .drop__later ul {
-    justify-content: flex-start;
+  .fruit-pick > img {
+    width: 68px;
+    height: 68px;
   }
 }
 
@@ -776,6 +763,17 @@ main:has(> :is(.section--forest, .section--leaf, .section--sun, .section--kiwi, 
   gap: 8px;
   font-weight: 800;
 }
+.photo-card {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--wobble);
+}
+.drink__photo {
+  max-width: 420px;
+  max-height: 620px;
+  object-fit: cover;
+}
 .drink__facts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -865,7 +863,7 @@ main:has(> :is(.section--forest, .section--leaf, .section--sun, .section--kiwi, 
 .teaser:nth-child(even) .teaser__blob {
   rotate: 4deg;
 }
-.teaser__blob img {
+.teaser__blob :is(img, .episode-cover) {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -1040,15 +1038,32 @@ main:has(> :is(.section--forest, .section--leaf, .section--sun, .section--kiwi, 
   }
 }
 
-/* ---------- Home: updates ---------- */
-.updates-band__grid {
+/* ---------- Home: photos ---------- */
+.gallery {
+  columns: 2 150px;
+  column-gap: 14px;
+}
+.gallery .photo-card {
+  margin-bottom: 14px;
+  break-inside: avoid;
+}
+@media (min-width: 900px) {
+  .gallery {
+    columns: 3;
+    column-gap: 22px;
+  }
+  .gallery .photo-card {
+    margin-bottom: 22px;
+  }
+}
+
+/* ---------- Home: contact ---------- */
+.contact-band__grid {
   display: grid;
-  gap: var(--space-5);
+  justify-items: start;
+  gap: var(--space-4);
 }
-.updates-band .form {
-  color: var(--ink);
-}
-.updates-band__kiwi {
+.contact-band__kiwi {
   position: absolute;
   z-index: 1;
   right: -30px;
@@ -1056,23 +1071,38 @@ main:has(> :is(.section--forest, .section--leaf, .section--sun, .section--kiwi, 
   width: 118px;
   pointer-events: none;
 }
-.updates-band h2 {
-  max-width: 9.5em;
-}
-#updates {
-  scroll-margin-top: calc(var(--header-h) + 12px);
-}
 @media (min-width: 900px) {
-  .updates-band__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 60px;
+  .contact-band__grid {
+    grid-template-columns: 1fr auto;
     align-items: center;
+    padding-right: 220px;
   }
-  .updates-band__kiwi {
+  .contact-band__kiwi {
     right: 3%;
-    top: -150px;
+    top: -120px;
     width: 190px;
   }
+}
+
+/* ---------- Contact page ---------- */
+.contact-grid__title {
+  margin: 0 0 var(--space-4);
+  font-size: 1.6rem;
+}
+.contact-help {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding: var(--space-5);
+  border-radius: var(--wobble);
+  background: var(--sun);
+}
+.contact-help__fruit {
+  position: absolute;
+  right: 14px;
+  top: -34px;
+  width: 78px;
 }
 
 /* ---------- Menu: coming later ---------- */
@@ -1157,7 +1187,7 @@ main:has(> :is(.section--forest, .section--leaf, .section--sun, .section--kiwi, 
     animation: boil 1.5s step-end infinite;
   }
   .ticker__track {
-    animation: roll 44s linear infinite;
+    animation: roll 70s linear infinite;
   }
   .drop__wave {
     animation: roll 5s linear infinite;
@@ -1179,6 +1209,9 @@ main:has(> :is(.section--forest, .section--leaf, .section--sun, .section--kiwi, 
   }
   .fruit-pick {
     transition: transform 0.18s;
+  }
+  .drop__piece {
+    transition: left 0.45s cubic-bezier(0.3, 1.3, 0.5, 1), top 0.45s cubic-bezier(0.3, 1.3, 0.5, 1), rotate 0.45s;
   }
   .fruit-pick:hover {
     transform: translateY(-3px) rotate(-1deg);

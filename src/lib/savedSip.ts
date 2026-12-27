@@ -24,7 +24,7 @@ export function decodeSip(code: string | null | undefined): SipSelection | null 
   const [baseId = '', fruitsPart = '', extraPart = ''] = parts;
   if (!ID_RE.test(baseId) || !siteConfig.catalog.bases.some((b) => b.id === baseId)) return null;
   const fruitIds = fruitsPart === NONE ? [] : fruitsPart.split(LIST_SEP).filter((id) => ID_RE.test(id) && siteConfig.catalog.fruits.some((f) => f.id === id));
-  const unique = [...new Set(fruitIds)].slice(0, siteConfig.catalog.portions.maxFruits);
+  const unique = [...new Set(fruitIds)].slice(0, siteConfig.catalog.portions.maxFruits ?? undefined);
   const extraId = extraPart === NONE ? null : siteConfig.catalog.extras.some((e) => e.id === extraPart) ? extraPart : null;
   return { baseId, fruitIds: unique, extraId };
 }

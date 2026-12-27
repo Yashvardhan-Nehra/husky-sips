@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { siteConfig } from '@/config/site.config';
-import { canPreorder, getUpcomingPopUps, getVisibleRecipes, getRecipe } from '@/config/selectors';
+import { canPreorder, CONTACT_CTA, getUpcomingPopUps, getVisibleRecipes, getRecipe } from '@/config/selectors';
 import { summarizeSales } from '@/lib/sales';
 import { formatDate, formatDateShort, formatNumber, formatWindow } from '@/lib/format';
 import { usePageMeta } from '@/lib/hooks';
@@ -13,7 +13,6 @@ import { ButtonLink } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
 import { Notice } from '@/components/ui/Notice';
 import { IndiaMap, type MapPin } from '@/components/map/IndiaMap';
-import { UpdatesForm } from '@/components/forms/UpdatesForm';
 import { CommunityForm } from '@/components/forms/CommunityForm';
 import { ReservationForm } from '@/components/forms/ReservationForm';
 
@@ -98,10 +97,8 @@ export default function FindUs() {
               <div id="panel-popups" role="tabpanel" aria-labelledby="tab-popups" className="stack">
                 <h2 style={{ marginBottom: 4 }}>Confirmed pop-ups</h2>
                 {upcoming.length === 0 ? (
-                  <EmptyState title="No pop-up is confirmed yet." body="We only list events once the venue, date and time are fixed. Leave your details and we’ll message you when the first one is.">
-                    <a className="btn btn--primary" href="#updates">
-                      Get launch updates
-                    </a>
+                  <EmptyState title="No pop-up is confirmed yet." body="Dates and venues are listed here as soon as they are fixed. Contact us in the meantime.">
+                    <ButtonLink to={CONTACT_CTA.to}>{CONTACT_CTA.label}</ButtonLink>
                   </EmptyState>
                 ) : (
                   <ul className="location-list">
@@ -127,7 +124,7 @@ export default function FindUs() {
                           )}
                         </div>
                         <p className="small" style={{ margin: 0 }}>
-                          <strong>Menu:</strong> {p.menuRecipeIds.length ? p.menuRecipeIds.map((id) => getRecipe(id)?.name ?? id).join(', ') : 'To be announced'}
+                          <strong>Menu:</strong> {p.menuRecipeIds.length ? p.menuRecipeIds.map((id) => getRecipe(id)?.name ?? id).join(', ') : 'Ask us'}
                         </p>
                         {p.note && <p className="small muted">{p.note}</p>}
                         {canPreorder(p) ? <ReservationForm popUp={p} recipes={recipes.filter((r) => p.menuRecipeIds.includes(r.id))} /> : <p className="small muted">Walk up and buy on the day. Reservations are not open for this event.</p>}
@@ -184,11 +181,8 @@ export default function FindUs() {
         </div>
       </Section>
 
-      <Section eyebrow="Help us choose" title="Where next?" intro="Tell us where you’d like a pop-up, or leave your details for the next confirmed date." tight>
-        <div className="grid grid--2">
-          <CommunityForm />
-          <UpdatesForm />
-        </div>
+      <Section eyebrow="Help us choose" title="Where next?" intro="Tell us where you’d like a pop-up." tight>
+        <CommunityForm />
       </Section>
     </>
   );

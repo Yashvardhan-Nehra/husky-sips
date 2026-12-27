@@ -1,28 +1,24 @@
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { siteConfig } from '@/config/site.config';
-import { getAvailabilityStatement, getFeaturedRecipe, getPrimaryCta, getUpcomingPopUps, hasConfirmedPopUp, isVisible, SECONDARY_CTA } from '@/config/selectors';
+import { CONTACT_CTA, getAvailabilityStatement, getAvailableFruits, getFeaturedRecipe, getPrimaryCta, getUpcomingPopUps, isVisible, SECONDARY_CTA } from '@/config/selectors';
 import type { Episode } from '@/config/types';
 import { usePageMeta } from '@/lib/hooks';
 import { formatDate } from '@/lib/format';
 import { storyIntro } from '@/content/story';
 import { ButtonLink } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
-import { Cutout, type CutoutId } from '@/components/play/Cutout';
+import { Cutout, FruitArt, type CutoutId } from '@/components/play/Cutout';
 import { DropFruit } from '@/components/play/DropFruit';
 import { NameCan } from '@/components/play/Can';
 import { PeekingPup } from '@/components/play/PeekingPup';
 import { Scribble, Squiggle, Ticks } from '@/components/play/Doodles';
 import { DrinkPending, SignatureDrink } from '@/components/product/SignatureDrink';
-import { UpdatesForm } from '@/components/forms/UpdatesForm';
+import { EpisodeCover } from '@/components/story/EpisodeCover';
+import { PhotoCard } from '@/components/ui/PhotoCard';
 
-const FLOATING: CutoutId[] = ['watermelon', 'kiwi', 'kiwi', 'watermelon'];
-const TICKER: { text: string; art: CutoutId }[] = [
-  { text: 'Real fruit pieces', art: 'watermelon' },
-  { text: 'Served chilled', art: 'kiwi' },
-  { text: 'Sip the drink', art: 'watermelon' },
-  { text: 'Eat the fruit', art: 'kiwi' },
-];
+const FLOATING: CutoutId[] = ['watermelon', 'black-grapes', 'kiwi', 'strawberry', 'green-apple', 'orange'];
+const TICKER_WORDS = ['Real fruit pieces', 'Served chilled', 'Sip the drink', 'Eat the fruit'];
 const NAME_MAX = 28;
 const BURST_MS = 650;
 
@@ -65,7 +61,6 @@ function Hero() {
       </div>
       <div className="play-hero__copy">
         <p className="play-hero__lead">{siteConfig.brand.description}</p>
-        <p className="art-note">Illustrative render</p>
         {next && (
           <p className="play-hero__next">
             Next pop-up: {next.name}, {next.city}
@@ -74,15 +69,9 @@ function Hero() {
         )}
       </div>
       <div className="play-hero__actions">
-        {hasConfirmedPopUp() ? (
-          <ButtonLink to={primary.to} size="lg">
-            {primary.label}
-          </ButtonLink>
-        ) : (
-          <a className="btn btn--primary btn--lg" href="#updates">
-            {primary.label}
-          </a>
-        )}
+        <ButtonLink to={primary.to} size="lg">
+          {primary.label}
+        </ButtonLink>
         <Link className="big-link" to="/menu">
           See the drink
         </Link>
@@ -91,18 +80,23 @@ function Hero() {
   );
 }
 
+/** Passing band of everything that can go in the can. */
 function Ticker() {
-  const items = [...TICKER, ...TICKER];
+  const fruits = getAvailableFruits();
+  if (!fruits.length) return null;
   return (
     <div className="ticker">
       <div className="ticker__track">
         {[0, 1].map((copy) => (
           <ul key={copy} aria-hidden={copy === 1 || undefined}>
-            {items.map((t, i) => (
-              <li key={i} aria-hidden={i >= TICKER.length || undefined}>
-                {t.text}
-                <Cutout id={t.art} />
-              </li>
+            {fruits.map((f, i) => (
+              <Fragment key={f.id}>
+                <li>
+                  {f.name}
+                  <FruitArt fruit={f} />
+                </li>
+                {i % 2 === 1 && <li className="ticker__words">{TICKER_WORDS[((i - 1) / 2) % TICKER_WORDS.length]}</li>}
+              </Fragment>
             ))}
           </ul>
         ))}
@@ -112,11 +106,10 @@ function Ticker() {
 }
 
 function EpisodeTeaser({ episode }: { episode: Episode }) {
-  const { poster } = episode;
   return (
     <article className="teaser pop">
       <Link to={`/story#ep-${episode.id}`} className="teaser__blob" aria-label={`Watch episode ${episode.number}: ${episode.title}`}>
-        {poster && <img src={`/assets/reference/${poster.name}-${Math.min(...poster.widths)}.webp`} width={640} height={1138} alt="" loading="lazy" decoding="async" />}
+        <EpisodeCover episode={episode} sizes="260px" />
         <span className="teaser__play">
           <Icon name="play" />
         </span>
@@ -157,9 +150,29 @@ function StoryTeaser() {
         ) : (
           <div className="story-teaser__soon">
             <h3>Episode 1 is on its way.</h3>
-            <p>The first episode will appear here once the final cut is approved.</p>
+            <p>Follow along here and on Instagram.</p>
           </div>
         )}
+      </div>
+    </section>
+  );
+}
+
+/** Photos added in /admin. */
+function Gallery() {
+  const { gallery } = siteConfig;
+  if (!gallery.length) return null;
+  return (
+    <section className="section" aria-labelledby="gallery-title">
+      <div className="container">
+        <h2 className="pop" id="gallery-title">
+          HuskySips out and about.
+        </h2>
+        <div className="gallery">
+          {gallery.map((p) => (
+            <PhotoCard key={p.url} photo={p} />
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -201,18 +214,21 @@ export default function Home() {
       <DropFruit />
       {recipe ? <SignatureDrink recipe={recipe} heading={heading} summary /> : <DrinkPending heading={heading} />}
       <StoryTeaser />
+      <Gallery />
       <PeekingPup />
       <EventsTeaser />
-      <section className="section section--kiwi updates-band" aria-labelledby="updates-band-title">
-        <Cutout id="kiwi" className="updates-band__kiwi float" />
-        <div className="container updates-band__grid">
+      <section className="section section--kiwi contact-band" aria-labelledby="contact-band-title">
+        <Cutout id="kiwi" className="contact-band__kiwi float" />
+        <div className="container contact-band__grid">
           <div>
-            <h2 className="pop" id="updates-band-title">
-              Know when the next <span className="nowrap">pop-up</span> is confirmed.
+            <h2 className="pop" id="contact-band-title">
+              Thirsty? Talk to us.
             </h2>
-            <p className="big-copy">{getAvailabilityStatement()} One message when a date is fixed.</p>
+            <p className="big-copy">{getAvailabilityStatement()}</p>
           </div>
-          <UpdatesForm />
+          <ButtonLink to={CONTACT_CTA.to} variant="sun" size="lg">
+            {CONTACT_CTA.label}
+          </ButtonLink>
         </div>
       </section>
     </>

@@ -1,28 +1,43 @@
 import { siteConfig } from '@/config/site.config';
 import { hasAnyContact } from '@/config/selectors';
+import { instagramUrl, whatsappUrl } from '@/lib/contact';
 import { usePageMeta } from '@/lib/hooks';
 import { ButtonLink } from '@/components/ui/Button';
+import { Cutout } from '@/components/play/Cutout';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Icon } from '@/components/ui/Icon';
-import { UpdatesForm } from '@/components/forms/UpdatesForm';
 
 export default function Contact() {
-  usePageMeta('Contact', 'How to reach HuskySips.');
+  usePageMeta('Contact us', 'How to reach HuskySips to order a drink or plan an event.');
   const c = siteConfig.contact;
   return (
     <>
       <section className="page-hero">
         <div className="container">
-          <h1>Contact</h1>
-          <p className="lead">For event enquiries use the Events & Bulk page — it asks the right questions. For everything else, reach us here.</p>
+          <h1>Contact us</h1>
+          <p className="lead">Order a drink, plan an event or just say hello.</p>
         </div>
       </section>
       <section className="section section--tight" style={{ paddingTop: 0 }}>
         <div className="container contact-grid">
           <div className="card">
-            <h3>Reach us directly</h3>
+            <h2 className="contact-grid__title">Reach us directly</h2>
             {hasAnyContact() ? (
               <ul className="contact-list">
+                {c.whatsapp && (
+                  <li>
+                    <a href={whatsappUrl(c.whatsapp)} target="_blank" rel="noopener noreferrer">
+                      <Icon name="external" /> WhatsApp {c.whatsapp}
+                    </a>
+                  </li>
+                )}
+                {c.phone && (
+                  <li>
+                    <a href={`tel:${c.phone.replace(/[^\d+]/g, '')}`}>
+                      <Icon name="external" /> Call {c.phone}
+                    </a>
+                  </li>
+                )}
                 {c.email && (
                   <li>
                     <a href={`mailto:${c.email}`}>
@@ -30,23 +45,9 @@ export default function Contact() {
                     </a>
                   </li>
                 )}
-                {c.whatsapp && (
-                  <li>
-                    <a href={`https://wa.me/${c.whatsapp.replace(/\D/g, '')}`} target="_blank" rel="noopener noreferrer">
-                      <Icon name="external" /> WhatsApp
-                    </a>
-                  </li>
-                )}
-                {c.phone && (
-                  <li>
-                    <a href={`tel:${c.phone}`}>
-                      <Icon name="external" /> {c.phone}
-                    </a>
-                  </li>
-                )}
                 {c.instagram && (
                   <li>
-                    <a href={`https://instagram.com/${c.instagram.replace(/^@/, '')}`} target="_blank" rel="noopener noreferrer">
+                    <a href={instagramUrl(c.instagram)} target="_blank" rel="noopener noreferrer">
                       <Icon name="external" /> Instagram {c.instagram}
                     </a>
                   </li>
@@ -60,19 +61,23 @@ export default function Contact() {
                 )}
               </ul>
             ) : (
-              <EmptyState title="Contact details are being set up." body="Email, WhatsApp and social accounts will appear here once they’re live. Meanwhile, the forms below reach us directly." mascot={false} />
+              <EmptyState title="Our contact details are on the way." body="WhatsApp, phone, email and Instagram will be listed here." mascot={false} />
             )}
             {c.baseCity && <p className="fine">Based in {c.baseCity}.</p>}
-            <div className="cluster" style={{ marginTop: 16 }}>
-              <ButtonLink to="/events" variant="secondary" icon="arrow">
-                Event enquiry
-              </ButtonLink>
-              <ButtonLink to="/find-us#community" variant="ghost">
-                Bring HuskySips to my community
-              </ButtonLink>
-            </div>
           </div>
-          <UpdatesForm />
+          <div className="contact-help">
+            <Cutout id="strawberry" className="contact-help__fruit float" />
+            <h2 className="contact-grid__title">What are you after?</h2>
+            <ButtonLink to="/menu#builder" variant="secondary" icon="arrow" block>
+              Mix your own drink
+            </ButtonLink>
+            <ButtonLink to="/events" variant="secondary" icon="arrow" block>
+              Drinks for an event
+            </ButtonLink>
+            <ButtonLink to="/find-us#community" variant="secondary" icon="arrow" block>
+              A pop-up near me
+            </ButtonLink>
+          </div>
         </div>
       </section>
     </>

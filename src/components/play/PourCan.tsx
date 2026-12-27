@@ -19,7 +19,6 @@ export function PourCan({ art }: { art: CutoutArt }) {
       <button type="button" className="btn btn--dashed" onClick={() => setEmptied((e) => !e)}>
         {emptied ? 'Fill the can' : 'Empty the can'}
       </button>
-      <span className="art-note">Illustrative render</span>
     </div>
   );
 }

@@ -1,10 +1,10 @@
 import { Link } from 'react-router-dom';
 import { siteConfig } from '@/config/site.config';
 import { hasAnyContact } from '@/config/selectors';
+import { instagramUrl, whatsappUrl } from '@/lib/contact';
 import { MAIN_ROUTES } from './Header';
 
 const FOOTER_ROUTES = [
-  { to: '/ingredients-and-care', label: 'Ingredients & Care' },
   { to: '/faqs', label: 'FAQs' },
   { to: '/contact', label: 'Contact' },
   { to: '/privacy', label: 'Privacy' },
@@ -25,7 +25,7 @@ export function Footer() {
               Husky<em>Sips</em>
             </span>
             <p style={{ marginTop: 12 }}>{brand.tagline}</p>
-            <p className="small">{brand.description} A small Indian fruit-drink brand, launching at selected local pop-ups.</p>
+            <p className="small">{brand.description} A small Indian fruit-drink brand.</p>
           </div>
           <div>
             <h4>Explore</h4>
@@ -58,7 +58,7 @@ export function Footer() {
                 )}
                 {contact.whatsapp && (
                   <li>
-                    <a href={`https://wa.me/${contact.whatsapp.replace(/\D/g, '')}`} rel="noopener noreferrer" target="_blank">
+                    <a href={whatsappUrl(contact.whatsapp)} rel="noopener noreferrer" target="_blank">
                       WhatsApp
                     </a>
                   </li>
@@ -70,7 +70,7 @@ export function Footer() {
                 )}
                 {contact.instagram && (
                   <li>
-                    <a href={`https://instagram.com/${contact.instagram.replace(/^@/, '')}`} rel="noopener noreferrer" target="_blank">
+                    <a href={instagramUrl(contact.instagram)} rel="noopener noreferrer" target="_blank">
                       Instagram
                     </a>
                   </li>
@@ -84,7 +84,7 @@ export function Footer() {
                 )}
               </ul>
             ) : (
-              <p className="small">Contact details are being set up. For now, use the forms on the Events and Find Us pages.</p>
+              <p className="small">Our contact details are on the way.</p>
             )}
           </div>
         </div>

@@ -15,13 +15,13 @@ describe('submitForm', () => {
 
   it('reports unavailable when no endpoint is configured', async () => {
     vi.stubEnv('VITE_FORMS_ENDPOINT', '');
-    expect(await submitForm('launch-updates', {}, meta, MIN_FILL_MS + 1)).toEqual({ ok: false, reason: 'unavailable' });
+    expect(await submitForm('community-request', {}, meta, MIN_FILL_MS + 1)).toEqual({ ok: false, reason: 'unavailable' });
   });
 
   it('rejects honeypot and too-fast submissions as spam without calling the network', async () => {
     const fetchSpy = vi.spyOn(globalThis, 'fetch');
-    expect(await submitForm('launch-updates', {}, { ...meta, honeypot: 'bot' }, MIN_FILL_MS + 1)).toEqual({ ok: false, reason: 'spam' });
-    expect(await submitForm('launch-updates', {}, meta, 10)).toEqual({ ok: false, reason: 'spam' });
+    expect(await submitForm('community-request', {}, { ...meta, honeypot: 'bot' }, MIN_FILL_MS + 1)).toEqual({ ok: false, reason: 'spam' });
+    expect(await submitForm('community-request', {}, meta, 10)).toEqual({ ok: false, reason: 'spam' });
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 

@@ -8,9 +8,7 @@ export const EVENTS = {
   RESERVATION_STARTED: 'reservation_started',
   RESERVATION_COMPLETED: 'reservation_completed', // request received, not a paid sale
   EVENT_ENQUIRY_SUBMITTED: 'event_enquiry_submitted',
-  FUTURE_RANGE_INTEREST_SUBMITTED: 'future_range_interest_submitted',
   COMMUNITY_REQUEST_SUBMITTED: 'community_request_submitted',
-  UPDATES_SIGNUP_SUBMITTED: 'updates_signup_submitted',
   SAVED_SIP_SHARED: 'saved_sip_shared',
   EPISODE_PLAYED: 'episode_played',
 } as const;

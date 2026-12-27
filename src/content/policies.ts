@@ -30,7 +30,6 @@ export const privacyPolicy: Policy = {
       bullets: [
         'Event enquiries: name, contact method, event details, personalisation text and any artwork you choose to attach.',
         'Community requests: city, venue idea and an optional contact method.',
-        'Launch updates and future-range interest: your email or phone number.',
       ],
     },
     {
@@ -69,7 +68,7 @@ export const termsPolicy: Policy = {
       heading: 'Products and availability',
       paragraphs: [
         'Products are sold at the pop-ups and events listed on this site while stock lasts. Prices, pack sizes and menus shown on the site are confirmed per event and may change between events.',
-        'Product images marked “illustrative” are design references. The drink you receive is described in words on the menu card and the label.',
+        'Some product images on this site are design references, not photographs. The drink you receive is described in words on the menu card and the label.',
       ],
     },
     {
@@ -108,7 +107,7 @@ export const pickupPolicy: Policy = {
     },
     {
       heading: 'Keeping the drink at its best',
-      paragraphs: ['HuskySips is a chilled drink with fresh fruit. Keep it refrigerated and follow the storage guidance on the Ingredients & Care page and on your label.'],
+      paragraphs: ['HuskySips is a chilled drink with fresh fruit. Keep it refrigerated and follow the storage guidance on your label.'],
     },
   ],
 };

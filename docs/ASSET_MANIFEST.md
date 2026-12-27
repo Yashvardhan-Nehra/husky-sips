@@ -1,34 +1,14 @@
 # Asset manifest
 
-## 1. Drink drawing layers
+## 1. Fruit and can pictures
 
-Stage viewBox: **420 × 560** units. Export rasters at 2× (840 × 1120 canvas) with transparent backgrounds.
-Each layer currently renders from a built-in vector illustration. To replace one, drop the file in
-`public/assets/stage/` and set `src` for that layer in `src/assets/stage-manifest.ts`.
-
-| Layer id | What | Size (units) | Format | Status |
-| --- | --- | --- | --- | --- |
-| `pedestal` | Dark green stone pedestal with baked shadow | 300 × 90 | PNG alpha | vector fallback in use |
-| `container-back` | Empty transparent can, back wall only | 180 × 330 | PNG alpha | vector fallback in use |
-| `liquid` | Rendered pour sequence (24–48 frames) or single fill plate | 160 × 300 | image sequence | vector fill animates |
-| `pour-stream` | Soft-edged vertical stream | 40 × 240 | PNG alpha | vector fallback in use |
-| `fruit:watermelon` | Watermelon cube, edible portion size | 64 × 64 | PNG alpha | vector fallback in use |
-| `fruit:kiwi` | Kiwi slice | 64 × 64 | PNG alpha | vector fallback in use |
-| `fruit:pineapple` | Pineapple wedge (only if in a recipe) | 72 × 64 | PNG alpha | vector fallback in use |
-| `fruit:orange` | Orange segment (only if in a recipe) | 64 × 56 | PNG alpha | vector fallback in use |
-| `fruit:coconut` | Tender coconut chunk (only if in a recipe) | 60 × 56 | PNG alpha | vector fallback in use |
-| `extra:mint` | Mint sprig (only if recipe has an extra) | 60 × 48 | PNG alpha | vector fallback in use |
-| `extra:chia` | Chia seeds (only if recipe has an extra) | 60 × 40 | PNG alpha | vector fallback in use |
-| `container-front` | Front highlights, reflection, condensation | 180 × 330 | PNG alpha | vector fallback in use |
-| `lid` | Separate metal lid, seated pose | 190 × 50 | PNG alpha | vector fallback in use |
-| `poster` | Finished-product poster (static / reduced motion) | 1080 × 1440 | WebP/JPG | **illustrative render in use — needs real photo** |
-
-This drawing is used by the "choose your base" preview on the Menu page.
+Transparent WebP files in `public/assets/play/`; its README lists where each one comes from. The nine fruits and the can
+also have a photo slot in `/admin`.
 
 ## 2. Reference artwork (supplied, illustrative)
 
 Source PNGs (1086 × 1448) in `raw-assets/images/`, renditions in `public/assets/reference/` via `npm run assets:images`.
-These are AI/3D composites. They are labelled "Illustrative" everywhere they appear and must never stand in for
+These are AI/3D composites. The Terms page says that some product images are design references. They must never stand in for
 product photos, hygiene evidence, customer reactions or facilities.
 
 | File | Used on |
@@ -36,7 +16,8 @@ product photos, hygiene evidence, customer reactions or facilities.
 | `play/can`, `play/can-tilt` and the fruit cut-outs | Home hero, drink band, events; see `public/assets/play/README.md` |
 | `pedestal` | Link preview when the site is shared |
 | `impossible-angle` | Story hero |
-| `kiwi-citrus-splash`, `levitating`, `golden-splash`, `sage-splash`, `watermelon-splash` | available, currently unused |
+| `sage-splash` | Clear can on the events page and home (`play/can-clear`) |
+| `kiwi-citrus-splash`, `levitating`, `golden-splash`, `watermelon-splash` | available as pictures, currently unused |
 
 Not used on purpose: "pops out over an Indian street" and "anamorphic billboard" (imply advertising deployments that have not happened).
 

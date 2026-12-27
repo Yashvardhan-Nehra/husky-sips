@@ -15,15 +15,15 @@ export const faqs: Faq[] = [
   },
   {
     q: 'Can I choose my own fruits?',
-    a: 'Not yet. The launch menu is one or two signature combinations so we can get them right. A choose-your-own builder is being prepared and is shown as a preview on the menu page.',
+    a: 'Yes. Pick as many as you like under “Mix your own” on the Menu page, then contact us with your mix.',
   },
   {
     q: 'Is it made fresh at the stall?',
-    a: 'Drinks are prepared in advance under the standards described on the Ingredients & Care page and kept chilled until you collect them. They are not mixed to order at the pop-up.',
+    a: 'Drinks are prepared in advance and kept chilled until you collect them. They are not mixed at the stall.',
   },
   {
     q: 'How long does it keep?',
-    a: 'It is a fresh, chilled product. Keep it refrigerated and follow the consume-by guidance printed on your label. We will publish the confirmed guidance on the Ingredients & Care page.',
+    a: 'It is a fresh, chilled product. Keep it refrigerated and follow the consume-by guidance printed on your label.',
   },
   {
     q: 'Does it contain added sugar?',
