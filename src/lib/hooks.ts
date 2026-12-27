@@ -40,6 +40,16 @@ export function usePageMeta(title: string, description?: string): void {
   }, [title, description]);
 }
 
+/** Element id from a URL hash. A malformed escape such as "#%" is used as typed instead of throwing. */
+export function hashToId(hash: string): string {
+  const raw = hash.slice(1);
+  try {
+    return decodeURIComponent(raw);
+  } catch {
+    return raw;
+  }
+}
+
 /** Scroll to top on route change, or to the hash target when present. */
 export function useScrollManager(): void {
   const { pathname, hash } = useLocation();
@@ -47,8 +57,7 @@ export function useScrollManager(): void {
   useEffect(() => {
     const key = pathname + hash;
     if (hash) {
-      const id = decodeURIComponent(hash.slice(1));
-      const el = document.getElementById(id);
+      const el = document.getElementById(hashToId(hash));
       if (el) {
         el.scrollIntoView({ block: 'start' });
         if (el instanceof HTMLElement) el.focus({ preventScroll: true });

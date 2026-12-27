@@ -15,7 +15,8 @@ import { UpdatesForm } from '@/components/forms/UpdatesForm';
 import { formatDate } from '@/lib/format';
 import { getRecipePalette, paletteVars } from '@/config/palette';
 
-const AssemblyScroll = lazy(() => import('@/components/stage/AssemblyScroll'));
+// The animation is decorative: if its file cannot load, show the static version, not an error page.
+const AssemblyScroll = lazy(() => import('@/components/stage/AssemblyScroll').catch(() => ({ default: StaticAssembly })));
 
 export default function Home() {
   usePageMeta('', siteConfig.brand.description);
