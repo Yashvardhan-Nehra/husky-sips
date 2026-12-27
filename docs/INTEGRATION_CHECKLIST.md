@@ -9,6 +9,8 @@ Work through these before `npm run build` is deployed publicly.
       Event enquiries may include `logo: { name, type, size, dataUrl }` (≤ 5 MB).
 - [ ] Set `VITE_FORMS_ENDPOINT` in `.env.local` / hosting env. Until then the site shows an honest "not connected" state.
 - [ ] Rate-limit and validate server-side (never trust the client); store only what the privacy policy says.
+- [ ] Treat uploaded artwork as untrusted: SVG and PDF files can contain scripts. Check the real file type, serve
+      files as downloads from a separate domain, and never open them inline in an admin page.
 - [ ] Send a receipt/notification to the HuskySips inbox; reply manually — nothing is auto-confirmed.
 - [ ] In dev, submissions are appended to `.local/submissions.jsonl` by the Vite dev handler (git-ignored).
 
@@ -24,10 +26,12 @@ Work through these before `npm run build` is deployed publicly.
 - [ ] Update the Privacy page with the provider actually used.
 
 ## Hosting
-- [ ] Static host (Netlify, Vercel, Cloudflare Pages, S3+CloudFront…). SPA fallback: serve `index.html` for all routes.
+- [x] SPA fallback: `vercel.json` serves `index.html` for every page URL, so refreshes and shared links work.
+      On another host, set up the same fallback there.
 - [ ] Set `VITE_SITE_URL` to the public origin (used for canonical/share links).
-- [ ] Headers: `Content-Security-Policy` (self + fonts self + `challenges.cloudflare.com` if Turnstile + media CDN),
-      `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, HSTS.
+- [x] Security headers (CSP, `nosniff`, framing, referrer, permissions) are set in `vercel.json`; HSTS comes from Vercel.
+- [ ] Once the form, analytics and video hosts are known, replace `https:` in the CSP `connect-src` and `media-src`
+      with those exact hosts. A new third-party script (e.g. a tag manager) must also be added to `script-src`.
 - [ ] Cache: immutable for `/assets/*` hashed files; `no-store` on form endpoints.
 - [ ] Video: host `episode-*.mp4` on a CDN or an unlisted video platform and update `episodes[].video.src`;
       the local files are git-ignored. Consider 720p + adaptive if a platform is used.
